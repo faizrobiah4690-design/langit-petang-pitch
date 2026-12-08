@@ -17,17 +17,27 @@ if (!fs.existsSync(chromePath)) {
   throw new Error(`Chrome executable not found at ${chromePath}`);
 }
 
+const mimeTypes = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.pdf': 'application/pdf',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml'
+};
+
 const server = http.createServer((req, res) => {
   const cleanUrl = (req.url || '/').split('?')[0];
   const rel = cleanUrl === '/' ? 'index.html' : cleanUrl.replace(/^\/+/, '');
   const full = path.resolve(rootDir, rel);
-  if (!full.startsWith(rootDir) || !fs.existsSync(full)) {
+  if (!full.startsWith(rootDir) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
     res.writeHead(404);
     res.end('Not Found');
     return;
   }
   const ext = path.extname(full).toLowerCase();
-  const type = ext === '.html' ? 'text/html; charset=utf-8' : 'application/octet-stream';
+  const type = mimeTypes[ext] || 'application/octet-stream';
   res.writeHead(200, { 'Content-Type': type });
   res.end(fs.readFileSync(full));
 });
@@ -77,14 +87,16 @@ try {
   assert.equal(staticChecks.rawHexMatches.length, 0, `Raw hex found outside :root: ${staticChecks.rawHexMatches.join(', ')}`);
   assert.equal(staticChecks.hasEmDash, false, 'Em-dash found in visible innerText');
 
-  // 2. Check tap target sizes >= 44px on mobile header & bottom nav
+  // 2. Check visible tap target sizes >= 44px on mobile header, bottom nav & active CTA
   const minTapHeight = await page.evaluate(() => {
-    const btns = Array.from(document.querySelectorAll('.seg-btn, .nav-btn, .btn-primary'));
+    const btns = Array.from(document.querySelectorAll('.seg-btn, .nav-btn, .btn-primary'))
+      .filter((b) => b.getClientRects().length > 0);
     return btns.map((b) => ({
       id: b.id || b.getAttribute('data-view') || b.textContent.trim(),
       h: Math.round(b.getBoundingClientRect().height)
     }));
   });
+  assert.ok(minTapHeight.length > 0, 'No visible tap targets found');
   for (const item of minTapHeight) {
     assert.ok(item.h >= 44, `Tap target ${item.id} height ${item.h}px < 44px`);
   }
@@ -177,9 +189,29 @@ try {
   await page.waitForTimeout(150);
   await page.screenshot({ path: path.join(screenshotDir, 'mobile-roi-calc.png'), fullPage: false });
 
-  // Test Action Pack + Copy Button + Language Toggle
+  // Test Action Pack + PDF Download Link + Copy Button + Language Toggle
   await page.click('.nav-btn[data-view="pack"]');
   await page.waitForTimeout(200);
+  const pdfBtnMeta = await page.evaluate(() => {
+    const el = document.getElementById('btn-download-pdf');
+    if (!el) return null;
+    return {
+      href: el.getAttribute('href'),
+      target: el.getAttribute('target'),
+      rel: el.getAttribute('rel'),
+      text: el.textContent.trim(),
+      height: Math.round(el.getBoundingClientRect().height)
+    };
+  });
+  assert.ok(pdfBtnMeta, '#btn-download-pdf link missing in #view-pack');
+  assert.equal(pdfBtnMeta.href, 'Langit_Petang_Complete_Report.pdf');
+  assert.equal(pdfBtnMeta.target, '_blank');
+  assert.equal(pdfBtnMeta.rel, 'noopener');
+  assert.ok(pdfBtnMeta.height >= 48, `#btn-download-pdf height ${pdfBtnMeta.height}px < 48px`);
+  assert.equal(pdfBtnMeta.text, 'Muat Turun Laporan PDF Penuh');
+
+  await page.screenshot({ path: path.join(screenshotDir, 'mobile-pack.png'), fullPage: false });
+
   await page.click('.btn-copy');
   const copyLabel = await page.textContent('.btn-copy');
   assert.equal(copyLabel, 'Disalin!', `Expected Disalin! copy feedback, got ${copyLabel}`);
@@ -189,6 +221,8 @@ try {
   await page.waitForTimeout(150);
   const enTitle = await page.textContent('#pack-heading');
   assert.notEqual(bmTitle, enTitle, 'Language toggle BM -> EN did not change heading');
+  const enPdfText = await page.textContent('#btn-download-pdf');
+  assert.equal(enPdfText.trim(), 'Download Complete PDF Report');
 
   // Switch back to BM for consistent checks
   await page.click('#btn-lang-bm');
@@ -209,23 +243,77 @@ try {
   const seriousMobile = axeMobile.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
   assert.equal(seriousMobile.length, 0, `Mobile axe serious/critical violations: ${JSON.stringify(seriousMobile.map((v) => v.id))}`);
 
-  // Switch back to Pitch Mode & Overview before generating owner-safe Mobile PDF
+  // Switch back to Pitch Mode & Overview before generating print check PDF
   await page.click('#btn-mode-pitch');
   await page.click('.nav-btn[data-view="overview"]');
   await page.waitForTimeout(200);
   await page.emulateMedia({ media: 'print' });
+  const printPdfPath = path.join(rootDir, 'artifacts', 'index-print-check.pdf');
   await page.pdf({
-    path: path.join(rootDir, 'Langit_Petang_Pitch_Mobile.pdf'),
+    path: printPdfPath,
     printBackground: true,
     preferCSSPageSize: true
   });
+
+  // Verify index-print-check.pdf via pdfjs-dist (page count + zero blank pages)
+  const pdfCheckPage = await context.newPage();
+  pdfCheckPage.on('console', (msg) => {
+    if (msg.type() === 'error') consoleErrors.push(msg.text());
+  });
+  pdfCheckPage.on('pageerror', (err) => pageErrors.push(err.message));
+
+  await pdfCheckPage.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+  const pdfReport = await pdfCheckPage.evaluate(async () => {
+    const pdfjsLib = await import('/node_modules/pdfjs-dist/build/pdf.mjs');
+    pdfjsLib.GlobalWorkerOptions.workerSrc = '/node_modules/pdfjs-dist/build/pdf.worker.mjs';
+    const doc = await pdfjsLib.getDocument({ url: '/artifacts/index-print-check.pdf' }).promise;
+    const pages = [];
+    for (let i = 1; i <= doc.numPages; i++) {
+      const pdfPage = await doc.getPage(i);
+      const viewport = pdfPage.getViewport({ scale: 1.5 });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await pdfPage.render({ canvasContext: ctx, viewport }).promise;
+
+      const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      let nonWhite = 0;
+      const total = canvas.width * canvas.height;
+      for (let p = 0; p < data.length; p += 4) {
+        if (data[p] < 242 || data[p + 1] < 242 || data[p + 2] < 242) {
+          nonWhite++;
+        }
+      }
+      const textContent = await pdfPage.getTextContent();
+      const charCount = textContent.items.map((it) => it.str).join('').trim().length;
+      pages.push({
+        page: i,
+        nonWhiteInkPct: Number(((nonWhite / total) * 100).toFixed(2)),
+        charCount
+      });
+    }
+    return { numPages: doc.numPages, pages };
+  });
+  await pdfCheckPage.close();
+
+  assert.ok(pdfReport.numPages >= 1, 'Printed index PDF has 0 pages');
+  for (const p of pdfReport.pages) {
+    assert.ok(
+      p.nonWhiteInkPct >= 2.0 && p.charCount > 0,
+      `Blank or near-blank page detected in index-print-check.pdf on page ${p.page}: ink=${p.nonWhiteInkPct}%, chars=${p.charCount}`
+    );
+  }
 
   assert.equal(consoleErrors.length, 0, `Console errors: ${consoleErrors.join('; ')}`);
   assert.equal(pageErrors.length, 0, `Page errors: ${pageErrors.join('; ')}`);
   assert.equal(failedRequests.length, 0, `Failed local requests: ${failedRequests.join('; ')}`);
 
   console.log('ALL_CHECKS_PASSED');
-  console.log('Verified: 0 console/page errors, 0 overflow across 4 viewports, 0 axe critical/serious violations, all interactive tests & PDF export passed.');
+  console.log(`Index Print PDF: ${pdfReport.numPages} pages (${pdfReport.pages.map((p) => `p${p.page}:${p.nonWhiteInkPct}%`).join(', ')})`);
+  console.log('Verified: 0 console/page errors, 0 overflow across 4 viewports, 0 axe critical/serious violations, all interactive tests & print PDF check passed.');
 } finally {
   if (browser) await browser.close();
   server.close();

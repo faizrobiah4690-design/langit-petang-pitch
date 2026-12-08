@@ -238,6 +238,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      text-decoration: none;
       cursor: pointer;
       transition: transform 150ms var(--ease-enter), background-color 150ms var(--ease-enter);
     }
@@ -261,6 +262,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      text-decoration: none;
       cursor: pointer;
       transition: transform 150ms var(--ease-enter), background-color 150ms var(--ease-enter);
     }
@@ -776,11 +778,15 @@
       }
     }
 
-    /* Print / Mobile PDF Export (Pitch Mode Only, Owner-Safe) */
+    /* Print / PDF Export (Pitch Mode Only, Owner-Safe) */
     @media print {
       @page {
-        size: 110mm 195mm;
-        margin: 10mm 8mm;
+        size: A4 portrait;
+        margin: 14mm;
+      }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
       }
       body {
         background-color: var(--bg-surface);
@@ -801,14 +807,25 @@
       }
       .view-section.print-pitch {
         display: block !important;
+        opacity: 1 !important;
+        transform: none !important;
         padding: 0 0 14px;
-        page-break-after: always;
       }
-      .view-section.print-pitch:last-of-type {
-        page-break-after: auto;
+      .view-section.print-pitch + .view-section.print-pitch {
+        margin-top: 18px;
+        border-top: 1px solid var(--border-subtle);
+        padding-top: 14px;
+      }
+      .accordion-item {
+        overflow: visible;
       }
       .accordion-panel {
         display: block !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .table-wrap {
+        overflow: visible;
       }
       .hero-dusk {
         margin: 0 0 14px;
@@ -818,9 +835,14 @@
       }
       .card, .card-elevated, .card-dusk, .stat-card {
         box-shadow: none;
-        break-inside: avoid;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
+      }
+      .stat-card, .leak-row, tr {
+        break-inside: avoid;
+      }
+      h2, h3 {
+        break-after: avoid;
       }
     }
   </style>
@@ -1161,6 +1183,20 @@
         <p data-i18n="packSub">Templat siap untuk terus dilaksanakan pada hari pertama bertugas, tekan Salin untuk guna segera.</p>
       </div>
 
+      <div class="no-print" style="margin-bottom: 18px;">
+        <a
+          id="btn-download-pdf"
+          class="btn-primary no-print"
+          href="Langit_Petang_Complete_Report.pdf"
+          target="_blank"
+          rel="noopener"
+          style="min-height: 48px;"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="downloadPdfBtn">Muat Turun Laporan PDF Penuh</span>
+        </a>
+      </div>
+
       <div class="stack-md" id="templates-container"></div>
     </section>
 
@@ -1314,6 +1350,7 @@
           slLiftLabel: 'Lonjakan Kombo & Pencuci Mulut (%)',
           packHeading: 'Pek Tindakan Sedia Guna (Minggu Pertama)',
           packSub: 'Templat siap untuk terus dilaksanakan pada hari pertama bertugas, tekan Salin untuk guna segera.',
+          downloadPdfBtn: 'Muat Turun Laporan PDF Penuh',
           prepHeading: 'Mod Persediaan Temu Duga & Lawatan Tapak',
           prepSub: 'Panduan peribadi anda untuk temu duga petang ini di Teluk Menara. Tukar semula ke Pitch apabila menunjukkan skrin kepada pemilik.',
           siteTitle: 'Senarai Semak Pemerhatian Tapak 10 Perkara (Setibanya Di Kedai)',
@@ -1415,6 +1452,7 @@
           slLiftLabel: 'Combo & Dessert AOV Lift (%)',
           packHeading: 'Week-1 Action Pack (Ready to Copy)',
           packSub: 'Deployment-ready copy and scripts for Day 1. Tap Copy to paste directly into Instagram or WhatsApp.',
+          downloadPdfBtn: 'Download Complete PDF Report',
           prepHeading: 'Interview Prep & Live Site-Walk Mode',
           prepSub: 'Your private preparation guide for this evening at Teluk Menara. Switch back to Pitch when handing or showing the screen to the owner.',
           siteTitle: '10-Point Silent Site-Walk Checklist (On Arrival)',
