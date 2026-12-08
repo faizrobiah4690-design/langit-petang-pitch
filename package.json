@@ -1,0 +1,13 @@
+{
+  "name": "langit-petang-pitch-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smartphone-first marketing audit, strategy & interview command hub for Langit Petang Kuala Terengganu",
+  "scripts": {
+    "verify": "node scripts/verify-app.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.2",
+    "playwright-core": "^1.51.1"
+  }
+}

@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1C252C">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231C252C'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23B84314'/%3E%3C/svg%3E">
+  <title>Langit Petang: Audit & Pelan Strategik #1 Kuala Terengganu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #FAF5EE;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #F3E8DA;
+      --bg-dusk: #1C252C;
+      --bg-dusk-soft: #26323B;
+      --ink-primary: #181F25;
+      --ink-secondary: #4B555E;
+      --ink-on-dusk: #FAF5EE;
+      --ink-muted-dusk: #D0D8DF;
+      --accent-ember: #B84314;
+      --accent-ember-hover: #99350D;
+      --accent-ember-soft: #F9E6DC;
+      --accent-river: #175B58;
+      --accent-river-soft: #E1F0EE;
+      --accent-gold: #8A5B00;
+      --accent-gold-soft: #FDF3DC;
+      --border-subtle: rgba(24, 31, 37, 0.12);
+      --border-strong: rgba(24, 31, 37, 0.24);
+      --border-on-dusk: rgba(250, 245, 238, 0.18);
+      --shadow-card: 0 2px 10px rgba(24, 31, 37, 0.04);
+      --shadow-nav: 0 -4px 20px rgba(24, 31, 37, 0.08);
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --nav-height: 70px;
+      --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      caret-color: var(--accent-ember);
+    }
+
+    ::selection {
+      background-color: var(--accent-ember-soft);
+      color: var(--ink-primary);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-ember);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticky Borderless Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-dusk);
+      color: var(--ink-on-dusk);
+      padding: 10px 16px;
+      padding-top: calc(10px + env(safe-area-inset-top));
+    }
+
+    @media (min-width: 680px) {
+      .app-header {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wordmark {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-on-dusk);
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background-color: var(--bg-dusk-soft);
+      border: 1px solid var(--border-on-dusk);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted-dusk);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-enter), color 160ms var(--ease-enter);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+    }
+
+    .seg-btn.prep-active[aria-pressed="true"] {
+      background-color: var(--accent-ember);
+      color: var(--ink-on-dusk);
+    }
+
+    /* Main Content Container */
+    .app-main {
+      width: 100%;
+      padding-bottom: calc(var(--nav-height) + 28px + env(safe-area-inset-bottom));
+    }
+
+    .view-section {
+      display: none;
+      padding: 0 0 24px;
+      animation: fadeSlide 220ms var(--ease-enter);
+    }
+
+    .view-section > *:not(.hero-dusk) {
+      max-width: 960px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Dusk Opening Hero (y = 0 bleed, <=25 words, 1 CTA, zero KPI strip) */
+    .hero-dusk {
+      background-color: var(--bg-dusk);
+      color: var(--ink-on-dusk);
+      width: 100%;
+      margin: 0 0 24px;
+      padding: 24px 0 32px;
+    }
+
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .hero-dusk h1,
+    .hero-dusk .hero-sub {
+      max-width: 64ch;
+    }
+
+    .hero-dusk h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 5.2vw, 2.55rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      overflow-wrap: break-word;
+      min-width: 0;
+      margin: 0 0 14px;
+    }
+
+    .hero-sub {
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--ink-muted-dusk);
+      margin: 0 0 22px;
+      max-width: 62ch;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: 0;
+      background-color: var(--accent-ember);
+      color: var(--ink-on-dusk);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 150ms var(--ease-enter), background-color 150ms var(--ease-enter);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-ember-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 150ms var(--ease-enter), background-color 150ms var(--ease-enter);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-elevated);
+    }
+
+    /* Section Headings */
+    .section-head {
+      padding-top: 20px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.375rem, 4vw, 1.75rem);
+      font-weight: 600;
+      line-height: 1.2;
+      text-wrap: balance;
+      overflow-wrap: break-word;
+      min-width: 0;
+      margin: 0 0 6px;
+    }
+
+    .section-head p {
+      color: var(--ink-secondary);
+      font-size: 0.9375rem;
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* Grids (always minmax(0, 1fr)) */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .hero-dusk {
+        padding: 36px 0 40px;
+        margin: 0 0 28px;
+      }
+      .hero-inner {
+        padding: 0 24px;
+      }
+      .view-section {
+        padding: 0 0 32px;
+      }
+      .view-section > *:not(.hero-dusk) {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    /* Editorial Flat Cards (Zero card-in-card nesting) */
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      transition: transform 160ms var(--ease-enter);
+    }
+
+    .card-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .card-dusk {
+      background-color: var(--bg-dusk);
+      color: var(--ink-on-dusk);
+      border-radius: var(--radius-md);
+      padding: 20px 18px;
+    }
+
+    .card h3 {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 8px;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+
+    .card p, .card-elevated p {
+      font-size: 0.9375rem;
+      margin: 0;
+      color: var(--ink-secondary);
+    }
+
+    .card-dusk p {
+      font-size: 0.9375rem;
+      margin: 0;
+      color: var(--ink-muted-dusk);
+    }
+
+    .stack-md > * + * {
+      margin-top: 16px;
+    }
+
+    .stack-lg > * + * {
+      margin-top: 24px;
+    }
+
+    /* Metric Display */
+    .stat-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 1.625rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .stat-value.ember {
+      color: var(--accent-ember);
+    }
+
+    .stat-value.river {
+      color: var(--accent-river);
+    }
+
+    .stat-label {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .stat-note {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Clean Tab Strip (Competitors & 30-60-90) */
+    .tab-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-strip-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-height: 46px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: background-color 150ms var(--ease-enter), color 150ms var(--ease-enter), border-color 150ms var(--ease-enter);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--bg-dusk);
+      border-color: var(--bg-dusk);
+      color: var(--ink-on-dusk);
+    }
+
+    .tab-btn span.sub {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    /* List rows & Hairlines */
+    .clean-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .clean-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.9375rem;
+    }
+
+    .clean-list li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .leak-row {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .leak-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .leak-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--accent-ember);
+      margin-bottom: 4px;
+    }
+
+    .leak-fix {
+      font-size: 0.9375rem;
+      color: var(--ink-primary);
+    }
+
+    /* Accordions */
+    .accordion-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      appearance: none;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      text-align: left;
+      padding: 16px;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .accordion-title-wrap {
+      min-width: 0;
+    }
+
+    .accordion-title {
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink-primary);
+      display: block;
+    }
+
+    .accordion-meta {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      display: block;
+      margin-top: 3px;
+    }
+
+    .accordion-chevron {
+      flex-shrink: 0;
+      color: var(--ink-secondary);
+      transition: transform 200ms var(--ease-enter);
+    }
+
+    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      display: none;
+      padding: 0 16px 18px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .accordion-panel.open {
+      display: block;
+      animation: fadeSlide 180ms var(--ease-enter);
+    }
+
+    .accordion-panel ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+    }
+
+    .accordion-panel li {
+      margin-bottom: 8px;
+      font-size: 0.9375rem;
+      color: var(--ink-primary);
+    }
+
+    /* Checkboxes (30-60-90 & Site-Walk) */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer;
+      min-height: 48px;
+    }
+
+    .check-row:last-child {
+      border-bottom: 0;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0;
+      flex-shrink: 0;
+      accent-color: var(--accent-river);
+      cursor: pointer;
+    }
+
+    .check-row.done span {
+      color: var(--ink-secondary);
+      opacity: 0.78;
+    }
+
+    /* Sliders */
+    .slider-group {
+      margin-bottom: 16px;
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+
+    .range-input {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--accent-ember);
+      cursor: pointer;
+    }
+
+    /* Code/Template Pre Blocks */
+    .template-box {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--ink-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 10px 0 12px;
+    }
+
+    /* Shift Cadence Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    table.data-table th {
+      font-weight: 700;
+      color: var(--ink-primary);
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    /* Bottom Fixed Thumb Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-nav);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .bottom-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      min-height: var(--nav-height);
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      min-height: 54px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: color 150ms var(--ease-enter), transform 150ms var(--ease-enter);
+    }
+
+    .nav-btn[aria-current="page"] {
+      color: var(--accent-ember);
+    }
+
+    .nav-btn span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .prep-banner {
+      background-color: var(--accent-ember-soft);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 16px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--accent-ember-hover);
+      text-align: center;
+      display: none;
+    }
+
+    body.mode-prep .prep-banner {
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* SVG chart helpers */
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-label {
+      font-family: var(--font-body);
+      font-size: 13px;
+      fill: var(--ink-primary);
+    }
+
+    .svg-muted {
+      font-family: var(--font-body);
+      font-size: 12px;
+      fill: var(--ink-secondary);
+    }
+
+    .svg-on-dusk {
+      font-family: var(--font-body);
+      font-size: 12px;
+      fill: var(--ink-muted-dusk);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Print / Mobile PDF Export (Pitch Mode Only, Owner-Safe) */
+    @media print {
+      @page {
+        size: 110mm 195mm;
+        margin: 10mm 8mm;
+      }
+      body {
+        background-color: var(--bg-surface);
+        font-size: 11pt;
+      }
+      .app-header,
+      .bottom-nav,
+      .prep-banner,
+      .prep-only,
+      .no-print,
+      .range-input,
+      .btn-copy {
+        display: none !important;
+      }
+      .app-main {
+        padding-bottom: 0;
+        max-width: 100%;
+      }
+      .view-section.print-pitch {
+        display: block !important;
+        padding: 0 0 14px;
+        page-break-after: always;
+      }
+      .view-section.print-pitch:last-of-type {
+        page-break-after: auto;
+      }
+      .accordion-panel {
+        display: block !important;
+      }
+      .hero-dusk {
+        margin: 0 0 14px;
+        border-radius: var(--radius-sm);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .card, .card-elevated, .card-dusk, .stat-card {
+        box-shadow: none;
+        break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="mode-pitch">
+  <header class="app-header">
+    <div class="header-inner">
+      <p class="wordmark">Langit Petang</p>
+      <div class="header-controls">
+        <div class="segmented" role="group" aria-label="Language switch">
+          <button type="button" class="seg-btn" id="btn-lang-bm" aria-pressed="true">BM</button>
+          <button type="button" class="seg-btn" id="btn-lang-en" aria-pressed="false">EN</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Presentation mode">
+          <button type="button" class="seg-btn" id="btn-mode-pitch" aria-pressed="true">Pitch</button>
+          <button type="button" class="seg-btn prep-active" id="btn-mode-prep" aria-pressed="false">Prep</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="prep-banner" id="prep-banner">
+    <span data-i18n="prepBanner">Mod Persediaan Peribadi Aktif: Jawapan temu duga & senarai semak tapak hanya kelihatan kepada anda.</span>
+  </div>
+
+  <main class="app-main" id="app-main">
+    <!-- TAB 1: OVERVIEW -->
+    <section class="view-section print-pitch active" id="view-overview" aria-labelledby="hero-title">
+      <div class="hero-dusk">
+        <div class="hero-inner">
+          <h1 id="hero-title" data-i18n="heroTitle">Jadikan Langit Petang Ikan Bakar Pilihan #1 Kuala Terengganu</h1>
+          <p class="hero-sub" data-i18n="heroSub">Audit digital dan operasi berasaskan data sebenar serta pelan tindakan 90 hari untuk menyatukan pemasaran tular dengan penyeliaan lantai.</p>
+          <button type="button" class="btn-primary no-print" id="cta-to-audit">
+            <span data-i18n="heroCta">Lihat Audit Penuh</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="stack-lg">
+        <article class="card">
+          <h3 data-i18n="ovMoatTitle">Aset Sebenar Yang Sukar Ditiru Pesaing</h3>
+          <p data-i18n="ovMoatBody">Langit Petang di Lot 2777, Teluk Menara, Manir sudah memiliki elemen yang dicari pelanggan: pemandangan sungai waktu senja, pavilion putih dengan lampu rotan, busking, khemah hujan, parkir percuma luas, konsep bayar lauk sahaja dengan nasi, ulam dan air balang percuma, serta menu lengkap daripada ikan bakar dan daging salai hingga pizza dan pencuci mulut.</p>
+        </article>
+
+        <div>
+          <div class="section-head">
+            <h2 data-i18n="ovGapHeading">Kenapa Potensi Ini Belum Menjadi #1</h2>
+            <p data-i18n="ovGapSub">Masalahnya bukan pada rasa makanan, tetapi jurang antara tarikan media sosial dengan pengalaman waktu puncak.</p>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3 data-i18n="ovF1Title">Halangan Penapis Google Maps</h3>
+              <p data-i18n="ovF1Body">Skor semasa ialah 3.7 bintang daripada 88 ulasan (16 ulasan 1 bintang). Pelancong yang menapis "4.0 bintang ke atas" tidak nampak Langit Petang.</p>
+            </article>
+            <article class="card">
+              <h3 data-i18n="ovF2Title">Bukti Tular 53 Kali Ganda</h3>
+              <p data-i18n="ovF2Body">Reel solo mendapat 5 hingga 18 likes, tetapi satu kolaborasi pencipta (@ifalyana_) meraih 948 likes dan 25 komen. Formatnya terbukti menjadi.</p>
+            </article>
+            <article class="card">
+              <h3 data-i18n="ovF3Title">Pautan Tempahan & Harga Terputus</h3>
+              <p data-i18n="ovF3Body">Instagram tiada WhatsApp atau senarai harga, manakala Google Maps tiada nombor telefon. Pelanggan mahu tempah tetapi tiada laluan terus.</p>
+            </article>
+            <article class="card">
+              <h3 data-i18n="ovF4Title">Kuasa Peranan Berganda</h3>
+              <p data-i18n="ovF4Body">Sebagai Marketing cum Supervisor, setiap video tular yang ditarik pada waktu petang disambut dengan servis lantai tersusun dari jam 5 petang hingga 12 malam.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: AUDIT -->
+    <section class="view-section print-pitch" id="view-audit" aria-labelledby="audit-heading">
+      <div class="section-head">
+        <h2 id="audit-heading" data-i18n="auditHeading">Audit Bukti Semasa: Digital & Lantai</h2>
+        <p data-i18n="auditSub">Dapatan terus daripada profil Instagram @langitpetang.trg, Threads dan penyenaraian Google Maps Kuala Terengganu.</p>
+      </div>
+
+      <div class="stack-lg">
+        <!-- 6 Verified Stat Blocks -->
+        <div class="grid-3">
+          <div class="stat-card">
+            <div class="stat-value ember tabular">3.7★ / 88</div>
+            <div class="stat-label" data-i18n="st1Label">Skor Google Maps</div>
+            <div class="stat-note" data-i18n="st1Note">325 mata daripada 88 ulasan. Tercicir daripada penapis 4.0★+.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value ember tabular">18.2%</div>
+            <div class="stat-label" data-i18n="st2Label">Ulasan 1 Bintang</div>
+            <div class="stat-note" data-i18n="st2Note">16 ulasan 1★ berpunca daripada tunggu 45–60 minit & isu tempahan.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value tabular">523 / 7</div>
+            <div class="stat-label" data-i18n="st3Label">Pengikut & Hantaran IG</div>
+            <div class="stat-note" data-i18n="st3Note">Senyap hampir 4 bulan sejak 20 Ogos 2026; 0 Story Highlights.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value river tabular">53×</div>
+            <div class="stat-label" data-i18n="st4Label">Lonjakan Kolab Pencipta</div>
+            <div class="stat-note" data-i18n="st4Note">948 likes (@ifalyana_) berbanding 5–18 likes pada Reel solo.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value tabular">180 / 0</div>
+            <div class="stat-label" data-i18n="st5Label">Threads vs Pautan IG</div>
+            <div class="stat-note" data-i18n="st5Note">QR WhatsApp hanya ada di Threads; tiada nombor telefon di Maps.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value river tabular">4 Dis</div>
+            <div class="stat-label" data-i18n="st6Label">Naik Taraf Baharu</div>
+            <div class="stat-note" data-i18n="st6Note">Sambutan hari jadi & pencuci mulut diumum di Threads sahaja.</div>
+          </div>
+        </div>
+
+        <!-- Google Maps Distribution SVG Chart -->
+        <article class="card">
+          <h3 data-i18n="distTitle">Taburan Ulasan Google Maps (88 Ulasan)</h3>
+          <p data-i18n="distSub" style="margin-bottom: 14px;">Separuh pelanggan memberi 5 bintang (52.3%), tetapi kelompok 16 ulasan 1 bintang menarik purata jatuh ke 3.69.</p>
+          <svg class="chart-svg" viewBox="0 0 360 175" role="img" aria-label="Google Maps Rating Distribution Bar Chart">
+            <text x="0" y="20" class="svg-label tabular">5★</text>
+            <rect x="32" y="7" width="230" height="18" rx="4" fill="var(--accent-river)"></rect>
+            <text x="270" y="20" class="svg-label tabular">46 (52.3%)</text>
+
+            <text x="0" y="52" class="svg-label tabular">4★</text>
+            <rect x="32" y="39" width="35" height="18" rx="4" fill="var(--accent-river)"></rect>
+            <text x="75" y="52" class="svg-label tabular">7 (8.0%)</text>
+
+            <text x="0" y="84" class="svg-label tabular">3★</text>
+            <rect x="32" y="71" width="65" height="18" rx="4" fill="var(--accent-gold)"></rect>
+            <text x="105" y="84" class="svg-label tabular">13 (14.8%)</text>
+
+            <text x="0" y="116" class="svg-label tabular">2★</text>
+            <rect x="32" y="103" width="30" height="18" rx="4" fill="var(--accent-ember)"></rect>
+            <text x="70" y="116" class="svg-label tabular">6 (6.8%)</text>
+
+            <text x="0" y="148" class="svg-label tabular">1★</text>
+            <rect x="32" y="135" width="80" height="18" rx="4" fill="var(--accent-ember)"></rect>
+            <text x="120" y="148" class="svg-label tabular">16 (18.2%)</text>
+          </svg>
+        </article>
+
+        <!-- Interactive KT Competitor Matrix -->
+        <article class="card">
+          <h3 data-i18n="compTitle">Perbandingan Pesaing Ikan Bakar Kuala Terengganu</h3>
+          <p data-i18n="compSub" style="margin-bottom: 12px;">Pilih pesaing untuk melihat kekuatan mereka serta ruang menang Langit Petang.</p>
+
+          <div class="tab-strip" role="tablist" aria-label="Competitors">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" data-comp="kst">
+              <span>KST Ikan Bakar</span>
+              <span class="sub tabular">4.3–4.4★ (1,200+)</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-comp="dapur">
+              <span>Selera Dapur Arang</span>
+              <span class="sub tabular">4.2★ (120+)</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-comp="pantaitimur">
+              <span>Pantai Timur Batu Burok</span>
+              <span class="sub tabular">4.0★ (400+)</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-comp="ibai">
+              <span>Medan Kuala Ibai</span>
+              <span class="sub tabular">3.8–3.9★ (~1,000)</span>
+            </button>
+          </div>
+
+          <div id="comp-detail" class="card-elevated" aria-live="polite"></div>
+        </article>
+
+        <!-- 5 Connected Leaks -->
+        <article class="card">
+          <h3 data-i18n="leaksTitle">5 Kebocoran Terhubung (Pemasaran & Operasi)</h3>
+          <div class="leak-row">
+            <div class="leak-title" data-i18n="l1Title">1. Tunggu 45–60 minit pada puncak 7 PM & air terlupa</div>
+            <div class="leak-fix" data-i18n="l1Fix">Tindakan: SLA minuman 10 minit + nasi/ulam awal + pra-masak bara 6:30 PM sebelum gelombang pelanggan.</div>
+          </div>
+          <div class="leak-row">
+            <div class="leak-title" data-i18n="l2Title">2. Kekeliruan tempahan meja berbayar</div>
+            <div class="leak-fix" data-i18n="l2Fix">Tindakan: Log tempahan bernombor meja tetap, tanda Reserved 45 minit awal, dan pengesahan gambar WhatsApp.</div>
+          </div>
+          <div class="leak-row">
+            <div class="leak-title" data-i18n="l3Title">3. Asap rokok berdekatan meja keluarga & kanak-kanak</div>
+            <div class="leak-fix" data-i18n="l3Fix">Tindakan: Tetapkan tepi sungai pavilion sebagai Zon Keluarga Bebas Rokok dengan sudut merokok berasingan.</div>
+          </div>
+          <div class="leak-row">
+            <div class="leak-title" data-i18n="l4Title">4. Kejutan bil akhir (RM 20–100/pax) tanpa panduan jelas</div>
+            <div class="leak-fix" data-i18n="l4Fix">Tindakan: Pengesahan berat & anggaran RM sebelum bakar + perkenalkan Set Dulang Senja harga tetap.</div>
+          </div>
+          <div class="leak-row">
+            <div class="leak-title" data-i18n="l5Title">5. Kategori Maps generik & pautan WhatsApp QR sukar diakses</div>
+            <div class="leak-fix" data-i18n="l5Fix">Tindakan: Kemas kini kategori Ikan Bakar/Seafood, tambah nombor telefon, menu HTML pantas & pautan klik-WhatsApp.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 3: STRATEGY -->
+    <section class="view-section print-pitch" id="view-strategy" aria-labelledby="strat-heading">
+      <div class="section-head">
+        <h2 id="strat-heading" data-i18n="stratHeading">Pelan Strategik 7 Tonggak: Menjadi #1 KT</h2>
+        <p data-i18n="stratSub">Gabungan kajian kes F&B Malaysia, rangka kerja sumber terbuka, dan sistem operasi lantai harian.</p>
+      </div>
+
+      <div class="stack-md">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <div class="accordion-title-wrap">
+              <span class="accordion-title" data-i18n="repoTitle">Rujukan Kajian Kes Malaysia & Rangka Kerja Sumber Terbuka</span>
+              <span class="accordion-meta" data-i18n="repoMeta">Pak Mat Western, Ana Ikan Bakar Petai, Umbai, marketingskills & ai-restaurant-claude</span>
+            </div>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-panel">
+            <ul>
+              <li data-i18n="rep1"><strong>Pak Mat Western:</strong> Pembingkaian nilai "Cita Rasa Hotel, Harga Warong" setara dengan cangkuk Langit Petang "Bayar Lauk Je, Nasi/Ulam/Air Free-Flow", ditambah penceritaan hiburan tempatan dan peluasan produk sos/perapan pada fasa matang.</li>
+              <li data-i18n="rep2"><strong>Ana Ikan Bakar Petai & Ikan Bakar Umbai:</strong> Pembezaan satu perapan sambal ikonik yang diingati serta pengajaran penting agar tidak bergantung kepada pelancong hujung minggu semata-mata (mesti bina trafik tempatan Ahad–Khamis).</li>
+              <li data-i18n="rep3"><strong>Repositori Pemasaran Sumber Terbuka (coreyhaines31/marketingskills & zubair-trabzada/ai-restaurant-claude):</strong> Matriks Kejuruteraan Menu Kasavana-Smith (Stars/Plowhorses/Puzzles/Dogs), Halaju Ulasan Google Maps mingguan, menu HTML mudah alih pantas berbanding PDF, dan kitaran penahanan WhatsApp.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="pillars-container" class="stack-md"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PLAN & ROI -->
+    <section class="view-section print-pitch" id="view-roi" aria-labelledby="roi-heading">
+      <div class="section-head">
+        <h2 id="roi-heading" data-i18n="roiHeading">Pelan 30-60-90 Hari & Kalkulator Impak</h2>
+        <p data-i18n="roiSub">Garis masa tindakan yang boleh ditanda serta simulasi pemulihan skor Google Maps dan hasil bulanan.</p>
+      </div>
+
+      <div class="stack-lg">
+        <!-- 30-60-90 Interactive Checklist -->
+        <article class="card">
+          <h3 data-i18n="roadTitle">Peta Jalan Pelaksanaan 90 Hari</h3>
+          <div class="tab-strip-3" role="tablist" aria-label="90-day phases">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" data-phase="p30">
+              <span data-i18n="p30Label">Hari 1–30</span>
+              <span class="sub" data-i18n="p30Sub">Baiki Bocor</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-phase="p60">
+              <span data-i18n="p60Label">Hari 31–60</span>
+              <span class="sub" data-i18n="p60Sub">Enjin 4.0★+</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-phase="p90">
+              <span data-i18n="p90Label">Hari 61–90</span>
+              <span class="sub" data-i18n="p90Sub">Dominasi KT</span>
+            </button>
+          </div>
+          <div id="roadmap-list" aria-live="polite"></div>
+        </article>
+
+        <!-- Verified Google Maps Rating Recovery Calculator -->
+        <article class="card-dusk">
+          <h3 style="color: var(--ink-on-dusk); margin-top: 0;" data-i18n="calcRatingTitle">Kalkulator Pemulihan Rating Google Maps</h3>
+          <p style="margin-bottom: 16px;" data-i18n="calcRatingSub">Berdasarkan data disahkan: 325 mata daripada 88 ulasan (3.69★). Laraskan sasaran mingguan untuk melihat garis masa melepasi penapis 4.0★ dan 4.4★.</p>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="sl-rev-week" data-i18n="slRevLabel">Ulasan Baharu / Minggu</label>
+              <span id="val-rev-week" class="tabular">10</span>
+            </div>
+            <input type="range" id="sl-rev-week" class="range-input" min="4" max="25" step="1" value="10">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="sl-rev-avg" data-i18n="slAvgLabel">Purata Skor Ulasan Baharu</label>
+              <span id="val-rev-avg" class="tabular">4.85★</span>
+            </div>
+            <input type="range" id="sl-rev-avg" class="range-input" min="4.50" max="5.00" step="0.05" value="4.85">
+          </div>
+
+          <div class="grid-2" style="margin: 14px 0 18px;">
+            <div style="background: var(--bg-dusk-soft); padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-on-dusk);">
+              <div class="tabular" style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--ink-on-dusk);" id="out-40-summary">32 ulasan (3.2 minggu)</div>
+              <div style="font-size: 0.875rem; color: var(--ink-muted-dusk);" data-i18n="out40Desc">Untuk melepasi penapis Google 4.0★</div>
+            </div>
+            <div style="background: var(--bg-dusk-soft); padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-on-dusk);">
+              <div class="tabular" style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--ink-on-dusk);" id="out-44-summary">139 ulasan (13.9 minggu)</div>
+              <div style="font-size: 0.875rem; color: var(--ink-muted-dusk);" data-i18n="out44Desc">Untuk mencapai penanda aras #1 KT (4.4★)</div>
+            </div>
+          </div>
+
+          <svg id="rating-chart" class="chart-svg" viewBox="0 0 360 150" role="img" aria-label="Projected Google Rating Trajectory"></svg>
+        </article>
+
+        <!-- Monthly Revenue Uplift Scenario Simulator -->
+        <article class="card">
+          <h3 data-i18n="revSimTitle">Simulator Senario Anggaran Hasil Tambahan Bulanan</h3>
+          <p data-i18n="revSimSub" style="margin-bottom: 16px;">Anggaran senario ilustrasi (bukan jaminan tetap) berasaskan pengisian malam hari bekerja Ahad–Khamis dan pakej hari jadi.</p>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="sl-extra-tables" data-i18n="slTablesLabel">Meja Tambahan Ahad–Khamis / Malam</label>
+              <span id="val-extra-tables" class="tabular">8 meja</span>
+            </div>
+            <input type="range" id="sl-extra-tables" class="range-input" min="2" max="20" step="1" value="8">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="sl-table-spend" data-i18n="slSpendLabel">Purata Bil Satu Meja (RM)</label>
+              <span id="val-table-spend" class="tabular">RM 95</span>
+            </div>
+            <input type="range" id="sl-table-spend" class="range-input" min="60" max="180" step="5" value="95">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="sl-bday-count" data-i18n="slBdayLabel">Pakej Hari Jadi & Acara / Bulan (RM 350)</label>
+              <span id="val-bday-count" class="tabular">8 acara</span>
+            </div>
+            <input type="range" id="sl-bday-count" class="range-input" min="2" max="20" step="1" value="8">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="sl-aov-lift" data-i18n="slLiftLabel">Lonjakan Kombo & Pencuci Mulut (%)</label>
+              <span id="val-aov-lift" class="tabular">10%</span>
+            </div>
+            <input type="range" id="sl-aov-lift" class="range-input" min="0" max="25" step="1" value="10">
+          </div>
+
+          <div class="card-elevated">
+            <div class="tabular" style="font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; color: var(--accent-river); margin-bottom: 8px;" id="out-rev-total">RM 21,192 / bulan</div>
+            <ul class="clean-list" id="out-rev-breakdown"></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 5A: ACTION PACK (PITCH MODE) -->
+    <section class="view-section print-pitch" id="view-pack" aria-labelledby="pack-heading">
+      <div class="section-head">
+        <h2 id="pack-heading" data-i18n="packHeading">Pek Tindakan Sedia Guna (Minggu Pertama)</h2>
+        <p data-i18n="packSub">Templat siap untuk terus dilaksanakan pada hari pertama bertugas, tekan Salin untuk guna segera.</p>
+      </div>
+
+      <div class="stack-md" id="templates-container"></div>
+    </section>
+
+    <!-- TAB 5B: INTERVIEW PREP (PREP MODE ONLY - EXCLUDED FROM PRINT/PITCH) -->
+    <section class="view-section prep-only hidden" id="view-prep" aria-labelledby="prep-heading">
+      <div class="section-head">
+        <h2 id="prep-heading" data-i18n="prepHeading">Mod Persediaan Temu Duga & Lawatan Tapak</h2>
+        <p data-i18n="prepSub">Panduan peribadi anda untuk temu duga petang ini di Teluk Menara. Tukar semula ke Pitch apabila menunjukkan skrin kepada pemilik.</p>
+      </div>
+
+      <div class="stack-lg">
+        <!-- 10-Point Site Walk Checklist -->
+        <article class="card">
+          <h3 data-i18n="siteTitle">Senarai Semak Pemerhatian Tapak 10 Perkara (Setibanya Di Kedai)</h3>
+          <p data-i18n="siteSub" style="margin-bottom: 10px;">Perhatikan secara senyap 10–15 minit sebelum duduk bersama pemilik supaya hujah anda tepat dengan realiti malam ini.</p>
+          <div id="site-walk-list"></div>
+        </article>
+
+        <!-- 30-Second Closing Pitch -->
+        <article class="card-dusk">
+          <h3 style="color: var(--ink-on-dusk); margin-top: 0;" data-i18n="closePitchTitle">Skrip Penutup 30 Saat Kepada Pemilik</h3>
+          <p data-i18n="closePitchBody" style="line-height: 1.6;"></p>
+        </article>
+
+        <!-- Top 8 Owner Interview Q&A -->
+        <div>
+          <div class="section-head">
+            <h2 data-i18n="qaTitle">8 Soalan Utama Pemilik & Jawapan Menang</h2>
+          </div>
+          <div class="stack-md" id="qa-container"></div>
+        </div>
+
+        <!-- 6 High-IQ Questions to Ask Owner -->
+        <article class="card">
+          <h3 data-i18n="askTitle">6 Soalan Berimpak Tinggi Untuk Ditanya Kepada Pemilik</h3>
+          <ul class="clean-list" id="ask-list"></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-btn" data-view="overview" aria-current="page">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span data-i18n="navOverview">Ringkas</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="audit">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span data-i18n="navAudit">Audit</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="strategy">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span data-i18n="navStrategy">Strategi</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="roi">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        <span data-i18n="navRoi">Pelan</span>
+      </button>
+      <button type="button" class="nav-btn" id="nav-tab-5" data-view="pack">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="m9 14 2 2 4-4"/></svg>
+        <span id="nav-tab-5-label" data-i18n="navPack">Templat</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const state = {
+        lang: 'bm',
+        mode: 'pitch',
+        view: 'overview',
+        comp: 'kst',
+        phase: 'p30'
+      };
+
+      const i18n = {
+        bm: {
+          prepBanner: 'Mod Persediaan Peribadi Aktif: Jawapan temu duga & senarai semak tapak hanya kelihatan kepada anda.',
+          heroTitle: 'Jadikan Langit Petang Ikan Bakar Pilihan #1 Kuala Terengganu',
+          heroSub: 'Audit digital dan operasi berasaskan data sebenar serta pelan tindakan 90 hari untuk menyatukan pemasaran tular dengan penyeliaan lantai.',
+          heroCta: 'Lihat Audit Penuh',
+          ovMoatTitle: 'Aset Sebenar Yang Sukar Ditiru Pesaing',
+          ovMoatBody: 'Langit Petang di Lot 2777, Teluk Menara, Manir sudah memiliki elemen yang dicari pelanggan: pemandangan sungai waktu senja, pavilion putih dengan lampu rotan, busking, khemah hujan, parkir percuma luas, konsep bayar lauk sahaja dengan nasi, ulam dan air balang percuma, serta menu lengkap daripada ikan bakar dan daging salai hingga pizza dan pencuci mulut.',
+          ovGapHeading: 'Kenapa Potensi Ini Belum Menjadi #1',
+          ovGapSub: 'Masalahnya bukan pada rasa makanan, tetapi jurang antara tarikan media sosial dengan pengalaman waktu puncak.',
+          ovF1Title: 'Halangan Penapis Google Maps',
+          ovF1Body: 'Skor semasa ialah 3.7 bintang daripada 88 ulasan (16 ulasan 1 bintang). Pelancong yang menapis "4.0 bintang ke atas" tidak nampak Langit Petang.',
+          ovF2Title: 'Bukti Tular 53 Kali Ganda',
+          ovF2Body: 'Reel solo mendapat 5 hingga 18 likes, tetapi satu kolaborasi pencipta (@ifalyana_) meraih 948 likes dan 25 komen. Formatnya terbukti menjadi.',
+          ovF3Title: 'Pautan Tempahan & Harga Terputus',
+          ovF3Body: 'Instagram tiada WhatsApp atau senarai harga, manakala Google Maps tiada nombor telefon. Pelanggan mahu tempah tetapi tiada laluan terus.',
+          ovF4Title: 'Kuasa Peranan Berganda',
+          ovF4Body: 'Sebagai Marketing cum Supervisor, setiap video tular yang ditarik pada waktu petang disambut dengan servis lantai tersusun dari jam 5 petang hingga 12 malam.',
+          auditHeading: 'Audit Bukti Semasa: Digital & Lantai',
+          auditSub: 'Dapatan terus daripada profil Instagram @langitpetang.trg, Threads dan penyenaraian Google Maps Kuala Terengganu.',
+          st1Label: 'Skor Google Maps',
+          st1Note: '325 mata daripada 88 ulasan. Tercicir daripada penapis 4.0★+.',
+          st2Label: 'Ulasan 1 Bintang',
+          st2Note: '16 ulasan 1★ berpunca daripada tunggu 45–60 minit & isu tempahan.',
+          st3Label: 'Pengikut & Hantaran IG',
+          st3Note: 'Senyap hampir 4 bulan sejak 20 Ogos 2026; 0 Story Highlights.',
+          st4Label: 'Lonjakan Kolab Pencipta',
+          st4Note: '948 likes (@ifalyana_) berbanding 5–18 likes pada Reel solo.',
+          st5Label: 'Threads vs Pautan IG',
+          st5Note: 'QR WhatsApp hanya ada di Threads; tiada nombor telefon di Maps.',
+          st6Label: 'Naik Taraf Baharu',
+          st6Note: 'Sambutan hari jadi & pencuci mulut diumum di Threads sahaja.',
+          distTitle: 'Taburan Ulasan Google Maps (88 Ulasan)',
+          distSub: 'Separuh pelanggan memberi 5 bintang (52.3%), tetapi kelompok 16 ulasan 1 bintang menarik purata jatuh ke 3.69.',
+          compTitle: 'Perbandingan Pesaing Ikan Bakar Kuala Terengganu',
+          compSub: 'Pilih pesaing untuk melihat kekuatan mereka serta ruang menang Langit Petang.',
+          leaksTitle: '5 Kebocoran Terhubung (Pemasaran & Operasi)',
+          l1Title: '1. Tunggu 45–60 minit pada puncak 7 PM & air terlupa',
+          l1Fix: 'Tindakan: SLA minuman 10 minit + nasi/ulam awal + pra-masak bara 6:30 PM sebelum gelombang pelanggan.',
+          l2Title: '2. Kekeliruan tempahan meja berbayar',
+          l2Fix: 'Tindakan: Log tempahan bernombor meja tetap, tanda Reserved 45 minit awal, dan pengesahan gambar WhatsApp.',
+          l3Title: '3. Asap rokok berdekatan meja keluarga & kanak-kanak',
+          l3Fix: 'Tindakan: Tetapkan tepi sungai pavilion sebagai Zon Keluarga Bebas Rokok dengan sudut merokok berasingan.',
+          l4Title: '4. Kejutan bil akhir (RM 20–100/pax) tanpa panduan jelas',
+          l4Fix: 'Tindakan: Pengesahan berat & anggaran RM sebelum bakar + perkenalkan Set Dulang Senja harga tetap.',
+          l5Title: '5. Kategori Maps generik & pautan WhatsApp QR sukar diakses',
+          l5Fix: 'Tindakan: Kemas kini kategori Ikan Bakar/Seafood, tambah nombor telefon, menu HTML pantas & pautan klik-WhatsApp.',
+          stratHeading: 'Pelan Strategik 7 Tonggak: Menjadi #1 KT',
+          stratSub: 'Gabungan kajian kes F&B Malaysia, rangka kerja sumber terbuka, dan sistem operasi lantai harian.',
+          repoTitle: 'Rujukan Kajian Kes Malaysia & Rangka Kerja Sumber Terbuka',
+          repoMeta: 'Pak Mat Western, Ana Ikan Bakar Petai, Umbai, marketingskills & ai-restaurant-claude',
+          rep1: 'Pak Mat Western: Pembingkaian nilai "Cita Rasa Hotel, Harga Warong" setara dengan cangkuk Langit Petang "Bayar Lauk Je, Nasi/Ulam/Air Free-Flow", ditambah penceritaan hiburan tempatan dan peluasan produk sos/perapan pada fasa matang.',
+          rep2: 'Ana Ikan Bakar Petai & Ikan Bakar Umbai: Pembezaan satu perapan sambal ikonik yang diingati serta pengajaran penting agar tidak bergantung kepada pelancong hujung minggu semata-mata (mesti bina trafik tempatan Ahad–Khamis).',
+          rep3: 'Repositori Sumber Terbuka (coreyhaines31/marketingskills & zubair-trabzada/ai-restaurant-claude): Matriks Kejuruteraan Menu Kasavana-Smith, Halaju Ulasan Google Maps mingguan, menu HTML mudah alih pantas berbanding PDF, dan kitaran penahanan WhatsApp.',
+          roiHeading: 'Pelan 30-60-90 Hari & Kalkulator Impak',
+          roiSub: 'Garis masa tindakan yang boleh ditanda serta simulasi pemulihan skor Google Maps dan hasil bulanan.',
+          roadTitle: 'Peta Jalan Pelaksanaan 90 Hari',
+          p30Label: 'Hari 1–30',
+          p30Sub: 'Baiki Bocor',
+          p60Label: 'Hari 31–60',
+          p60Sub: 'Enjin 4.0★+',
+          p90Label: 'Hari 61–90',
+          p90Sub: 'Dominasi KT',
+          calcRatingTitle: 'Kalkulator Pemulihan Rating Google Maps',
+          calcRatingSub: 'Berdasarkan data disahkan: 325 mata daripada 88 ulasan (3.69★). Laraskan sasaran mingguan untuk melihat garis masa melepasi penapis 4.0★ dan 4.4★.',
+          slRevLabel: 'Ulasan Baharu / Minggu',
+          slAvgLabel: 'Purata Skor Ulasan Baharu',
+          out40Desc: 'Untuk melepasi penapis Google 4.0★',
+          out44Desc: 'Untuk mencapai penanda aras #1 KT (4.4★)',
+          revSimTitle: 'Simulator Senario Anggaran Hasil Tambahan Bulanan',
+          revSimSub: 'Anggaran senario ilustrasi (bukan jaminan tetap) berasaskan pengisian malam hari bekerja Ahad–Khamis dan pakej hari jadi.',
+          slTablesLabel: 'Meja Tambahan Ahad–Khamis / Malam',
+          slSpendLabel: 'Purata Bil Satu Meja (RM)',
+          slBdayLabel: 'Pakej Hari Jadi & Acara / Bulan (RM 350)',
+          slLiftLabel: 'Lonjakan Kombo & Pencuci Mulut (%)',
+          packHeading: 'Pek Tindakan Sedia Guna (Minggu Pertama)',
+          packSub: 'Templat siap untuk terus dilaksanakan pada hari pertama bertugas, tekan Salin untuk guna segera.',
+          prepHeading: 'Mod Persediaan Temu Duga & Lawatan Tapak',
+          prepSub: 'Panduan peribadi anda untuk temu duga petang ini di Teluk Menara. Tukar semula ke Pitch apabila menunjukkan skrin kepada pemilik.',
+          siteTitle: 'Senarai Semak Pemerhatian Tapak 10 Perkara (Setibanya Di Kedai)',
+          siteSub: 'Perhatikan secara senyap 10–15 minit sebelum duduk bersama pemilik supaya hujah anda tepat dengan realiti malam ini.',
+          closePitchTitle: 'Skrip Penutup 30 Saat Kepada Pemilik',
+          closePitchBody: '"Tuan, Langit Petang sudah ada apa yang kedai lain di Kuala Ibai atau Batu Burok tidak boleh beli: pemandangan senja Teluk Menara, parkir luas percuma, dan konsep bayar lauk sahaja. Tugas saya sebagai Marketing cum Supervisor ialah dua perkara serentak: menutup kebocoran waktu puncak 7 malam supaya rating 3.7 naik melepasi 4.3 bintang, dan mengulang formula kolaborasi 948 likes serta pakej hari jadi untuk mengisi meja Ahad hingga Khamis. Jika tuan beri peluang 30 hari pertama, saya boleh mulakan minggu ini dengan senarai semak bio, WhatsApp, Google Maps dan aliran servis lantai."',
+          qaTitle: '8 Soalan Utama Pemilik & Jawapan Menang',
+          askTitle: '6 Soalan Berimpak Tinggi Untuk Ditanya Kepada Pemilik',
+          navOverview: 'Ringkas',
+          navAudit: 'Audit',
+          navStrategy: 'Strategi',
+          navRoi: 'Pelan',
+          navPack: 'Templat',
+          navPrep: 'Sedia',
+          copyBtn: 'Salin Teks',
+          copiedBtn: 'Disalin!',
+          reviewsUnit: 'ulasan',
+          weeksUnit: 'minggu',
+          tablesUnit: 'meja',
+          eventsUnit: 'acara',
+          monthUnit: 'bulan',
+          wkDayLine: 'Meja tambahan Ahad–Khamis (22 malam)',
+          bdayLine: 'Pakej Sambutan Hari Jadi & Acara',
+          upsellLine: 'Lonjakan jualan Set Dulang & Manis-Manisan'
+        },
+        en: {
+          prepBanner: 'Private Interview Prep Mode Active: Personal Q&A and site-walk checklist are visible only to you.',
+          heroTitle: 'Make Langit Petang the #1 Ikan Bakar Choice in Kuala Terengganu',
+          heroSub: 'An evidence-based digital and floor operations audit with a 90-day plan uniting viral content with peak-hour supervision.',
+          heroCta: 'View Full Audit',
+          ovMoatTitle: 'Physical Assets Competitors Cannot Easily Copy',
+          ovMoatBody: 'Langit Petang at Lot 2777, Teluk Menara, Manir already owns what diners crave: calm riverfront sunset views, a white pavilion with rattan lights, busking, rain canopies, wide free parking, a "pay for lauk only" free-flow rice, ulam and drink model, plus a full menu spanning ikan bakar, daging salai, pizza and desserts.',
+          ovGapHeading: 'Why This Potential Is Not #1 Yet',
+          ovGapSub: 'The core bottleneck is not food quality, it is the disconnect between social discovery and peak-hour execution.',
+          ovF1Title: 'Google Maps Filter Barrier',
+          ovF1Body: 'Current score sits at 3.7 stars across 88 reviews (16 one-star reviews). Tourists filtering for "4.0 stars and above" never see Langit Petang.',
+          ovF2Title: '53x Viral Creator Proof',
+          ovF2Body: 'Solo Reels average 5 to 18 likes, while one creator collaboration (@ifalyana_) hit 948 likes and 25 comments. The product clearly converts on camera.',
+          ovF3Title: 'Broken Booking & Price Links',
+          ovF3Body: 'Instagram has no WhatsApp link or menu prices, and Google Maps has no phone number. Interested diners hit friction before booking.',
+          ovF4Title: 'Dual-Role Execution Advantage',
+          ovF4Body: 'As Marketing cum Supervisor, every diner pulled in by afternoon reels is welcomed by disciplined floor service from 5:00 PM to 12:00 AM.',
+          auditHeading: 'Verified Audit: Digital & Floor Operations',
+          auditSub: 'Direct observations from @langitpetang.trg Instagram, Threads and the Kuala Terengganu Google Maps listing.',
+          st1Label: 'Google Maps Score',
+          st1Note: '325 total stars from 88 reviews. Locked below the 4.0★+ filter.',
+          st2Label: 'One-Star Drag',
+          st2Note: '16 one-star reviews driven by 45–60 min waits and booking mix-ups.',
+          st3Label: 'IG Followers & Posts',
+          st3Note: 'Nearly 4 months silent since Aug 20, 2026; zero Story Highlights.',
+          st4Label: 'Creator Collab Lift',
+          st4Note: '948 likes (@ifalyana_) versus 5–18 likes on solo brand Reels.',
+          st5Label: 'Threads vs IG Links',
+          st5Note: 'WhatsApp QR sits only on Threads; zero phone number on Maps.',
+          st6Label: 'Recent Upgrade',
+          st6Note: 'Birthday hosting & desserts announced on Threads (Dec 4) only.',
+          distTitle: 'Google Maps Rating Distribution (88 Reviews)',
+          distSub: 'Over half of diners leave 5 stars (52.3%), yet 16 one-star reviews pull the listing average down to 3.69.',
+          compTitle: 'Kuala Terengganu Ikan Bakar Competitor Matrix',
+          compSub: 'Tap any competitor to compare their edge against Langit Petang counter-moves.',
+          leaksTitle: '5 Connected Leaks (Marketing & Floor Ops)',
+          l1Title: '1. 45–60 min 7 PM peak wait & forgotten drink orders',
+          l1Fix: 'Fix: 10-min drink + free-flow rice/ulam SLA, 6:30 PM charcoal staging, and time-color order tickets.',
+          l2Title: '2. Paid table reservation mix-ups',
+          l2Fix: 'Fix: Physical table-numbered reservation log, Reserved sign 45 mins early, and WhatsApp table photo confirmation.',
+          l3Title: '3. Outdoor smoke drifting near families & children',
+          l3Fix: 'Fix: Designate the riverfront pavilion as a Family Non-Smoking Zone with a separate downwind smoking corner.',
+          l4Title: '4. End-of-meal bill shock (RM 20–100/pax) without clear framing',
+          l4Fix: 'Fix: Pre-grill weight & RM estimate sign-off at counter plus fixed-price Set Dulang Senja combos.',
+          l5Title: '5. Generic Maps category & high-friction WhatsApp QR',
+          l5Fix: 'Fix: Update to Ikan Bakar/Seafood categories, add phone, mobile HTML menu and pre-filled click-to-WhatsApp link.',
+          stratHeading: '7-Pillar Strategy to Become #1 in KT',
+          stratSub: 'Synthesizing Malaysian F&B case studies, open-source marketing playbooks, and daily floor supervision.',
+          repoTitle: 'Malaysian Case Studies & Open-Source Repo Playbooks',
+          repoMeta: 'Pak Mat Western, Ana Ikan Bakar Petai, Umbai, marketingskills & ai-restaurant-claude',
+          rep1: 'Pak Mat Western: Value framing ("Hotel taste, warung price") mirrors Langit Petang ("Pay for lauk only, free-flow rice/ulam/drinks"), paired with culturally sharp TikTok storytelling and later bottled/frozen signature extensions.',
+          rep2: 'Ana Ikan Bakar Petai & Ikan Bakar Umbai: Own one memorable sambal/marinade identity and avoid over-relying on weekend tourists by building steady Sun–Thu local diner traffic.',
+          rep3: 'Open-Source Growth Repos (coreyhaines31/marketingskills & zubair-trabzada/ai-restaurant-claude): Kasavana-Smith Menu Engineering (Stars/Plowhorses/Puzzles/Dogs), weekly Google Review Velocity, fast mobile HTML menus over PDFs, and WhatsApp repeat loops.',
+          roiHeading: '30-60-90 Day Plan & Impact Calculators',
+          roiSub: 'Interactive execution roadmap plus verified Google Maps recovery math and monthly revenue scenario modeling.',
+          roadTitle: '90-Day Execution Roadmap',
+          p30Label: 'Days 1–30',
+          p30Sub: 'Stop Leaks',
+          p60Label: 'Days 31–60',
+          p60Sub: 'Hit 4.0★+',
+          p90Label: 'Days 61–90',
+          p90Sub: 'Own KT #1',
+          calcRatingTitle: 'Google Maps Rating Recovery Calculator',
+          calcRatingSub: 'Anchored to verified baseline: 325 total stars across 88 reviews (3.69★). Adjust weekly velocity to model crossing 4.0★ and 4.4★.',
+          slRevLabel: 'New Reviews / Week',
+          slAvgLabel: 'Average New Review Rating',
+          out40Desc: 'To unlock Google 4.0★+ search filter',
+          out44Desc: 'To match KT #1 benchmark (4.4★)',
+          revSimTitle: 'Monthly Revenue Uplift Scenario Simulator',
+          revSimSub: 'Illustrative scenario estimate (not a guarantee) based on filling Sun–Thu weekday tables and birthday packages.',
+          slTablesLabel: 'Extra Sun–Thu Weekday Tables / Night',
+          slSpendLabel: 'Average Table Spend (RM)',
+          slBdayLabel: 'Birthday & Event Packages / Month (RM 350)',
+          slLiftLabel: 'Combo & Dessert AOV Lift (%)',
+          packHeading: 'Week-1 Action Pack (Ready to Copy)',
+          packSub: 'Deployment-ready copy and scripts for Day 1. Tap Copy to paste directly into Instagram or WhatsApp.',
+          prepHeading: 'Interview Prep & Live Site-Walk Mode',
+          prepSub: 'Your private preparation guide for this evening at Teluk Menara. Switch back to Pitch when handing or showing the screen to the owner.',
+          siteTitle: '10-Point Silent Site-Walk Checklist (On Arrival)',
+          siteSub: 'Observe quietly for 10–15 minutes before meeting the owner so every suggestion reflects tonight reality.',
+          closePitchTitle: '30-Second Closing Pitch to the Owner',
+          closePitchBody: '"Boss, Langit Petang already owns what Kuala Ibai and Batu Burok cannot buy: Teluk Menara river sunset views, wide free parking, and a pay-for-lauk-only hook. As Marketing cum Supervisor, my job is two-fold: tighten the 7 PM floor bottleneck so 3.7 stars climbs past 4.3, and repeat that 948-like creator formula plus birthday packages to fill Sunday through Thursday tables. Give me 30 days and I can deploy the WhatsApp booking flow, Google Maps rescue, and weekly content engine starting this week."',
+          qaTitle: 'Top 8 Owner Interview Questions & Winning Answers',
+          askTitle: '6 High-IQ Questions to Ask the Owner',
+          navOverview: 'Overview',
+          navAudit: 'Audit',
+          navStrategy: 'Strategy',
+          navRoi: 'Plan',
+          navPack: 'Pack',
+          navPrep: 'Prep',
+          copyBtn: 'Copy Text',
+          copiedBtn: 'Copied!',
+          reviewsUnit: 'reviews',
+          weeksUnit: 'weeks',
+          tablesUnit: 'tables',
+          eventsUnit: 'events',
+          monthUnit: 'month',
+          wkDayLine: 'Extra Sun–Thu weekday tables (22 nights)',
+          bdayLine: 'Birthday & Celebration Packages',
+          upsellLine: 'Set Dulang & Dessert combo lift'
+        }
+      };
+
+      const competitors = {
+        kst: {
+          bm: {
+            title: 'KST Ikan Bakar Kuala Ibai (Penanda Aras #1 Semasa)',
+            strength: 'Kekuatan: Rating tinggi 4.3–4.4★ dengan 1,200–1,600+ ulasan, buka lewat malam, set seafood moden & colek talam yang kuat di TikTok.',
+            gap: 'Ruang Langit Petang: Suasana bandar sibuk berbanding ketenangan tepi sungai senja Teluk Menara; KST tidak menggabungkan menu pizza/lauk kampung & taman parkir luas percuma.',
+            counter: 'Serangan Balik: Capai 4.4★ menjelang hari ke-90 sambil pasarkan pakej "Senja Sungai + Ikan Bakar + Pizza Anak + Hari Jadi" yang KST sukar tiru.'
+          },
+          en: {
+            title: 'KST Ikan Bakar Kuala Ibai (Current #1 Benchmark)',
+            strength: 'Strength: 4.3–4.4★ across 1,200–1,600+ reviews, late-night family reliability, modern seafood sets and talam colek trending on TikTok.',
+            gap: 'Vulnerability: Busier urban setup lacking Teluk Menara sunset riverfront calm, wide free parking, and a kids-friendly pizza/dessert hybrid.',
+            counter: 'Counter-Move: Cross 4.0★ in ~3–4 weeks via floor fixes, then own the "Riverfront Sunset + No-Veto Family + Birthday" positioning.'
+          }
+        },
+        dapur: {
+          bm: {
+            title: 'Restoran Ikan Bakar Selera Dapur Arang (Tok Adis)',
+            strength: 'Kekuatan: 4.2★ (120+ ulasan), terkenal dengan bakar arang gaya kampung tulen, singgang, budu dan persepsi harga mesra rakyat.',
+            gap: 'Ruang Langit Petang: Susun atur kampung klasik kurang menonjol untuk sambutan hari jadi, foto senja Instagrammable, atau keluarga muda yang mahu menu sampingan Barat.',
+            counter: 'Serangan Balik: Kekalkan keaslian singgang/budu/masak lemak sambil mengetengahkan pavilion lampu rotan, busking, dan pencuci mulut baharu.'
+          },
+          en: {
+            title: 'Restoran Ikan Bakar Selera Dapur Arang (Tok Adis)',
+            strength: 'Strength: 4.2★ (120+ reviews), respected for authentic charcoal grilling, kampung singgang, budu, and approachable pricing.',
+            gap: 'Vulnerability: Traditional setup with less visual/ambience draw for young couples, sunset content creators, or milestone birthday hosting.',
+            counter: 'Counter-Move: Pair authentic kampung flavors (Daging Salai, Patin Tempoyak, Singgang) with rattan lantern sunset ambience and pre-booked events.'
+          }
+        },
+        pantaitimur: {
+          bm: {
+            title: 'Restoran Ikan Bakar Pantai Timur (Batu Burok)',
+            strength: 'Kekuatan: 4.0★ (400+ ulasan), trafik pelancong Pantai Batu Burok yang tinggi, sambal seimbang, dan servis agak pantas.',
+            gap: 'Ruang Langit Petang: Parkir tepi pantai sesak pada cuti sekolah dan konsep lebih konvensional tanpa ciri nasi/ulam/air free-flow.',
+            counter: 'Serangan Balik: Jadilah pilihan utama tempatan & pelancong yang mahu parkir mudah, harga telus "Bayar Lauk Je", dan malam santai dengan busking.'
+          },
+          en: {
+            title: 'Restoran Ikan Bakar Pantai Timur (Batu Burok)',
+            strength: 'Strength: 4.0★ (400+ reviews), strong tourist footfall near Batu Burok beach, balanced sambal, and quick table turns.',
+            gap: 'Vulnerability: Beachfront parking congestion on weekends and standard pricing without Langit Petang free-flow rice/ulam/drink hook.',
+            counter: 'Counter-Move: Market easy free parking plus fixed-price Set Dulang Senja and early-bird golden-hour dining from 5:00 PM.'
+          }
+        },
+        ibai: {
+          bm: {
+            title: 'Medan Ikan Bakar Kuala Ibai (Bawah Jambatan)',
+            strength: 'Kekuatan: 3.8–3.9★ (~1,000 ulasan), lokasi ikonik pelancong tepi air dengan nelayan & bot serta pilihan ikan timbang segar.',
+            gap: 'Ruang Langit Petang: Aduan servis lambat waktu puncak dan parkir sempit. Ratingnya di bawah 4.0★ bermakna mudah dipintas.',
+            counter: 'Serangan Balik: Pamerkan ketelusan harga timbang sebelum bakar, SLA air 10 minit, dan parkir luas percuma untuk memintas terus kedudukan Maps.'
+          },
+          en: {
+            title: 'Medan Ikan Bakar Kuala Ibai (Bawah Jambatan)',
+            strength: 'Strength: 3.8–3.9★ (~1,000 reviews), iconic riverside tourist landmark with fresh seafood sold by weight.',
+            gap: 'Vulnerability: Recurring complaints over slow peak service and tight parking; sitting below 4.0★ makes it directly beatable.',
+            counter: 'Counter-Move: Beat them first on Google Maps by solving 7 PM wait times, locking pre-grill price transparency, and promoting effortless parking.'
+          }
+        }
+      };
+
+      const pillars = [
+        {
+          bm: {
+            title: 'Tonggak 1: Penyelamat Rating Dari Lantai Operasi (3.7★ ke 4.5★+)',
+            meta: 'Kawalan puncak 7 PM, pengesahan tempahan & zon keluarga bebas rokok',
+            bullets: [
+              'SLA Minuman 10 Minit: Hantar air serta nasi dan ulam percuma dalam 10 minit pertama supaya tetamu selesa sementara ikan dibakar.',
+              'Pra-Masak Bara 6:30 PM & Tiket Warna: Bahagikan pesanan mengikut masa masuk untuk menghapuskan tunggu 45 hingga 60 minit.',
+              'Log Tempahan Meja Terkunci: Setiap tempahan berbayar diberi nombor meja tetap, tanda Reserved 45 minit awal dan pengesahan gambar WhatsApp.',
+              'Zon Keluarga Bebas Rokok: Kekalkan pavilion tepi sungai bebas asap rokok dengan sudut merokok berangin yang berasingan.',
+              'Tandatangan Berat & Harga Telus: Tunjuk berat ikan dan jumlah RM di kaunter sebelum dibakar untuk buang kejutan bil.',
+              'Kad Meja QR Google Review: Edar kepada meja berpuas hati ketika pelanggan masih menikmati hidangan penutup.'
+            ]
+          },
+          en: {
+            title: 'Pillar 1: Floor-First Rating Rescue (3.7★ to 4.5★+)',
+            meta: '7 PM bottleneck control, reservation lock & family non-smoking zone',
+            bullets: [
+              '10-Min Drink & Free-Flow SLA: Serve drinks plus free-flow rice and ulam within 10 minutes so guests never feel ignored during grilling.',
+              '6:30 PM Charcoal Staging & Timed Tickets: Pre-stage coals before the 7 PM rush and track grill queue timestamps visibly.',
+              'Locked Reservation Log: Assign physical table numbers to paid bookings, place Reserved signs 45 mins prior, and WhatsApp a table photo.',
+              'Family Non-Smoking Riverbank Zone: Keep the main pavilion smoke-free for families while marking a separate downwind smoking area.',
+              'Pre-Grill Weight & Price Sign-Off: Confirm fish weight and total RM at the counter before cooking to eliminate bill shock.',
+              'Table-Tent Google Review QR: Prompt delighted tables smoothly right after clearing mains.'
+            ]
+          }
+        },
+        {
+          bm: {
+            title: 'Tonggak 2: Penguasaan Google Maps, Waze & Carian Tempatan',
+            meta: 'Penukaran kategori tepat, nombor telefon & balasan ulasan 24 jam',
+            bullets: [
+              'Kemas kini kategori Profil Perniagaan Google daripada Restaurant generik kepada Seafood Restaurant / Ikan Bakar & Malay Restaurant.',
+              'Masukkan nombor telefon rasmi, pautan terus klik-WhatsApp, dan pautan menu HTML mudah alih yang memaparkan julat harga jelas.',
+              'Balas 100% ulasan Google dalam 24 jam: ucapan terima kasih khusus untuk 4★–5★, dan pemulihan berempati bagi ulasan 1★–3★.',
+              'Muat naik 3 foto segar setiap minggu (suasana senja 6:15 PM, ikan bakar berdesir, dan parkir luas).'
+            ]
+          },
+          en: {
+            title: 'Pillar 2: Google Maps, Waze & Local-Pack Takeover',
+            meta: 'Category optimization, phone/menu links & 24-hour review replies',
+            bullets: [
+              'Update Google Business Profile from generic Restaurant to Seafood Restaurant / Malay Restaurant with Ikan Bakar Kuala Terengganu keywords.',
+              'Add a clickable phone number, direct WhatsApp reservation link, and fast mobile HTML menu page with clear pricing.',
+              'Reply to 100% of Google reviews within 24 hours: warm thank-yous for 4★–5★ and empathetic service recovery for 1★–3★.',
+              'Upload 3 fresh high-resolution photos weekly showing golden-hour riverfront dining, sizzling fish, and easy parking.'
+            ]
+          }
+        },
+        {
+          bm: {
+            title: 'Tonggak 3: Enjin Kandungan "53×" (TikTok, Reels & Threads)',
+            meta: 'Mengulang kejayaan 948 likes dengan 4 siri mingguan & pencipta tempatan',
+            bullets: [
+              '4 Video Pendek Seminggu (rakam jam 5:15–6:30 PM sebelum puncak): (1) ASMR bara & banjir sambal, (2) Jam Emas 5:30 PM & busking, (3) Bukti sosial / hari jadi, (4) Kesegaran stok ikan & Daging Salai RM 25.',
+              'Hook 3 Saat Pertama: Fokus kepada "Bayar Lauk Je, Nasi & Ulam Free-Flow Tepi Sungai" untuk menghentikan skrol pengguna.',
+              'Program Pencipta Mikro Terengganu: Jemput 2 pencipta sebulan (@terengganu.foodiee, @iylianordin, @pokjatreview, ulangan @ifalyana_, serta pelajar UMT/UniSZA) pada Isnin–Rabu jam 5:30 PM.'
+            ]
+          },
+          en: {
+            title: 'Pillar 3: The "53x" TikTok, Reels & Threads Engine',
+            meta: 'Replicating the 948-like collab format via 4 weekly pillars & local creators',
+            bullets: [
+              'Publish 4 short videos weekly (filmed 5:15–6:30 PM pre-rush): (1) Charcoal ASMR & sambal pour, (2) 5:30 PM Sunset & Busking, (3) Birthday/VVIP social proof, (4) Fresh catch & RM 25 Daging Salai.',
+              '3-Second Visual Hooks: Lead with "Pay Only for Lauk, Free-Flow Rice & Ulam by the River" to maximize local saves and shares.',
+              'Terengganu Micro-Creator Seeding: Host 2 local creators monthly (@terengganu.foodiee, @iylianordin, @pokjatreview, @ifalyana_ return, plus UMT/UniSZA creators) on Mon–Wed at 5:30 PM.'
+            ]
+          }
+        },
+        {
+          bm: {
+            title: 'Tonggak 4: Kejuruteraan Menu & Set Kombo Tular',
+            meta: 'Set Dulang Senja harga tetap, strategi "Tiada Veto" & Jam Emas Ahad–Khamis',
+            bullets: [
+              'Set Dulang Senja Harga Tetap: Set Pasangan (2–3 pax) dan Set Keluarga Teluk Menara (4–5 pax) supaya pelanggan tahu bil tepat sebelum memesan.',
+              'Strategi "Tiada Veto" Keluarga: Promosikan gabungan Ikan Bakar untuk ibu bapa + Pizza 9"/12", Chicken Tenders & Manis-Manisan untuk anak dan Gen-Z.',
+              'Promosi Jam Emas Ahad–Khamis (5:00 PM – 6:45 PM): Ganjaran pencuci mulut kecil bagi meja yang masuk awal untuk mengurangkan kesesakan jam 7 PM.'
+            ]
+          },
+          en: {
+            title: 'Pillar 4: Menu Engineering & Signature Viral Combos',
+            meta: 'Fixed-price Set Dulang Senja, No-Veto family positioning & Sun–Thu early bird',
+            bullets: [
+              'Launch fixed-price Set Dulang Senja (Couple 2–3 pax and Family 4–5 pax) to remove pricing uncertainty and speed up kitchen batching.',
+              'Market the "No-Veto" Hybrid Table: Ikan Bakar & Lauk Kampung for parents alongside 9"/12" Pizza, Chicken Tenders & Desserts for kids and Gen-Z.',
+              'Sun–Thu Golden-Hour Early-Bird (5:00–6:45 PM): Offer a complimentary sweet treat for early tables to pull demand ahead of the 7:00 PM bottleneck.'
+            ]
+          }
+        },
+        {
+          bm: {
+            title: 'Tonggak 5: Enjin Sambutan Hari Jadi & Acara Tepi Sungai',
+            meta: 'Mengkomersialkan pengumuman Threads 4 Disember kepada pendapatan pra-tempah',
+            bullets: [
+              'Pakej Tetap 3 Peringkat: Majlis Intim (6 pax), Keluarga Besar (12 pax) dan Gathering/Korporat (20+ pax) lengkap dengan hiasan ringkas dan manis-manisan.',
+              'Wajib Pra-Order Lauk 24 Jam Awal: Dapur boleh menyediakan ikan dan lauk lebih awal tanpa mengganggu aliran pelanggan walk-in malam itu.',
+              'Klip Reels Sambutan Mingguan: Rakam detik nyalaan kek waktu senja sebagai bukti sosial automatik di Instagram dan TikTok.'
+            ]
+          },
+          en: {
+            title: 'Pillar 5: Riverside Celebrations & Event Engine',
+            meta: 'Turning the Dec 4 birthday & dessert launch into high-margin pre-booked revenue',
+            bullets: [
+              'Create 3 fixed packages: Intimate Riverfront (6 pax), Big Family (12 pax), and Team/Club Gathering (20+ pax) with setup and desserts.',
+              'Require 24-Hour Pre-Order Selection: Lets the kitchen prep celebration dishes before 6:30 PM without slowing down walk-in service.',
+              'Capture 1 short birthday sparkler/riverfront clip weekly to turn every event into organic social proof.'
+            ]
+          }
+        },
+        {
+          bm: {
+            title: 'Tonggak 6: Corong Tempahan WhatsApp & CRM Pelanggan Berulang',
+            meta: 'Menukar pautan QR pasif kepada aliran tempahan terus & siaran hari jadi',
+            bullets: [
+              'Ganti pautan QR statik dengan URL klik-WhatsApp bermesej pra-isi (Nama, Tarikh, Masa, Pax, Zon Meja, Pra-Order).',
+              'Labelkan kenalan dalam WhatsApp Business (Keluarga KT, Hari Jadi, Pelajar UMT/UniSZA) untuk jemputan promosi hari bekerja sebulan sekali.',
+              'Kempen khas pelajar UMT / UniSZA dan penjawat awam Kuala Terengganu pada malam Ahad hingga Khamis.'
+            ]
+          },
+          en: {
+            title: 'Pillar 6: WhatsApp Booking Funnel & Repeat-Diner CRM',
+            meta: 'Replacing broken QR-only links with pre-filled bookings and birthday broadcasts',
+            bullets: [
+              'Replace the static QR link across IG, TikTok, Threads, and Maps with a pre-filled click-to-WhatsApp booking template.',
+              'Tag guests inside WhatsApp Business (Birthday, Local Family, UMT/UniSZA) for respectful monthly weekday comeback offers.',
+              'Run targeted Sun–Thu group night promos for UMT, UniSZA, and Kuala Terengganu office teams.'
+            ]
+          }
+        },
+        {
+          bm: {
+            title: 'Tonggak 7: Jadual Kerja Harian Marketing cum Supervisor (4:30 PM – 12:00 AM)',
+            meta: 'Disiplin jam demi jam mengimbangi penggambaran dan penyeliaan lantai',
+            table: true
+          },
+          en: {
+            title: 'Pillar 7: Marketing cum Supervisor Daily Shift Cadence (4:30 PM – 12:00 AM)',
+            meta: 'Hour-by-hour operating rhythm balancing content capture and peak floor supervision',
+            table: true
+          }
+        }
+      ];
+
+      const shiftRows = {
+        bm: [
+          ['4:30 – 5:15 PM', 'Taklimat staf 10 minit, semakan zon bebas rokok, semakan stok ikan & papan harga, rakam 1 klip persediaan segar.'],
+          ['5:15 – 6:45 PM', 'Penggambaran jam emas (ASMR bara & sunset), susun meja tempahan berbayar, sambut pencipta kandungan / pelanggan awal.'],
+          ['6:45 – 9:30 PM', 'Fokus 100% penyeliaan lantai: SLA air 10 minit, kawal tiket bakar, urus giliran meja, selesaikan aduan sebelum jadi 1★.'],
+          ['9:30 – 11:00 PM', 'Edar kad QR ulasan kepada meja gembira, kutip maklum balas ringkas, sunting draf Reels/TikTok malam itu.'],
+          ['11:00 – 12:00 AM', 'Semakan tutup operasi, log harian untuk Pengurus & Pemilik, balas ulasan Google & sahkan tempahan WhatsApp esok.']
+        ],
+        en: [
+          ['4:30 – 5:15 PM', '10-min staff huddle, non-smoking zone check, fresh fish stock & price-sign check, capture 1 prep clip.'],
+          ['5:15 – 6:45 PM', 'Golden-hour filming (grill ASMR & river sunset), lock paid reservation tables, greet early guests and creators.'],
+          ['6:45 – 9:30 PM', '100% Floor Supervision: enforce 10-min drink SLA, track grill queue, manage waiting guests, recover issues live.'],
+          ['9:30 – 11:00 PM', 'Prompt satisfied tables with Review QR, collect quick feedback, edit short-form reel drafts from evening clips.'],
+          ['11:00 – 12:00 AM', 'Closing checklist, daily ops/marketing log for Manager & Owner, reply to Google reviews and next-day WhatsApp bookings.']
+        ]
+      };
+
+      const roadmapData = {
+        p30: {
+          bm: [
+            'Kemas kini Google Business Profile: kategori Ikan Bakar/Seafood, nombor telefon, pautan WhatsApp & menu HTML.',
+            'Balas semua ulasan Google tertunggak (termasuk 16 ulasan 1★) dengan nada profesional & penyelesaian.',
+            'Naik taraf bio IG/TikTok + cipta 5 Story Highlights (Menu & Harga, Ikan Bakar, Waze, Tempah, Birthday).',
+            'Laksanakan SLA air 10 minit, log nombor meja tempahan berbayar, zon bebas rokok & tandatangan berat ikan.',
+            'Cetak kad meja QR Google Review & terbitkan 12 video pendek pertama (fokus ASMR & senja).'
+          ],
+          en: [
+            'Optimize Google Business Profile: Seafood/Ikan Bakar category, phone number, WhatsApp link & mobile HTML menu.',
+            'Reply to all backlog Google reviews (especially the 16 one-star reviews) with calm, constructive accountability.',
+            'Upgrade IG/TikTok bio + build 5 Story Highlights (Menu & Price, Ikan Bakar, Waze, Book Table, Birthday).',
+            'Enforce 10-min drink SLA, physical reservation table log, family non-smoking zone & pre-grill weight sign-off.',
+            'Deploy Table-Tent Google Review QR cards & publish the first 12 short-form videos (ASMR + sunset).'
+          ]
+        },
+        p60: {
+          bm: [
+            'Lepasi ambang 4.0★ Google Maps (~32 ulasan baharu pada purata 4.85★) melalui aliran QR konsisten.',
+            'Lancarkan Set Dulang Senja harga tetap (Set Pasangan & Set Keluarga) serta promosi Jam Emas 5:00–6:45 PM.',
+            'Jalankan 4 kolaborasi pencipta makanan tempatan pada hari Isnin–Rabu jam 5:30 PM.',
+            'Pasarkan secara aktif 3 Pakej Sambutan Hari Jadi tepi sungai dengan syarat pra-order 24 jam.'
+          ],
+          en: [
+            'Cross the 4.0★ Google Maps threshold (~32 new reviews at 4.85★ avg) via steady table-QR review velocity.',
+            'Launch fixed-price Set Dulang Senja (Couple & Family) plus Sun–Thu 5:00–6:45 PM Golden-Hour Early-Bird.',
+            'Execute 4 local food creator collaborations on Mon–Wed at 5:30 PM to build weekday momentum.',
+            'Actively promote 3 riverside Birthday Celebration packages with mandatory 24-hour pre-orders.'
+          ]
+        },
+        p90: {
+          bm: [
+            'Sasarkan 4.3★–4.4★ Google Maps setanding penanda aras #1 Kuala Terengganu (130+ ulasan baharu terkumpul).',
+            'Lancarkan malam komuniti UMT / UniSZA dan kumpulan pejabat Kuala Terengganu pada malam Ahad–Khamis.',
+            'Uji produk sambal/sos tandatangan Langit Petang dalam botol kecil untuk jualan kaunter & hadiah.',
+            'Bentangkan laporan ROI 90 hari kepada pemilik: masa tunggu puncak, bil purata & pertumbuhan tempahan berulang.'
+          ],
+          en: [
+            'Target 4.3★–4.4★ on Google Maps matching KT #1 benchmarks (~130+ cumulative new reviews).',
+            'Run UMT / UniSZA student and Kuala Terengganu office group nights every Sunday–Thursday.',
+            'Test bottling Langit Petang signature sambal/marinade at the cashier counter as a take-home add-on.',
+            'Deliver 90-day ROI review to the owner: peak wait-time drop, weekday table fill rate & repeat WhatsApp bookings.'
+          ]
+        }
+      };
+
+      const templatesData = [
+        {
+          bm: {
+            title: '1. Cadangan Bio Instagram & 5 Story Highlights',
+            text: 'Langit Petang • Ikan Bakar & Lauk Kampung Tepi Sungai\nNasi, Ulam & Air Balang FREE-FLOW • Bayar Lauk Je\nBuka Setiap Hari 5PM–12AM | Teluk Menara, Manir, KT\nTempah Meja / Hari Jadi / Waze 👇\n\n5 Story Highlights:\n[Menu & Harga] [Ikan Bakar] [Lokasi & Waze] [Tempah Meja] [Birthday & Event]'
+          },
+          en: {
+            title: '1. Upgraded Instagram Bio & 5 Story Highlights',
+            text: 'Langit Petang • Riverfront Ikan Bakar & Kampung Lauk\nFREE-FLOW Rice, Ulam & Drinks • Pay for Lauk Only\nOpen Daily 5PM–12AM | Teluk Menara, Manir, KT\nBook Table / Birthday / Waze 👇\n\n5 Story Highlights:\n[Menu & Price] [Ikan Bakar] [Location & Waze] [Book Table] [Birthday & Event]'
+          }
+        },
+        {
+          bm: {
+            title: '2. Mesej WhatsApp Pra-Isi Tempahan Meja',
+            text: 'Salam Langit Petang! Saya nak tempah meja:\n• Nama:\n• Tarikh & Masa (5PM–11PM):\n• Bilangan Pax:\n• Zon: Tepi Sungai (Bebas Rokok) / Umum\n• Tujuan: Makan Malam / Sambutan Hari Jadi\n• Pra-Order Ikan atau Lauk (pilihan):'
+          },
+          en: {
+            title: '2. Pre-Filled WhatsApp Table Reservation Message',
+            text: 'Salam Langit Petang! I would like to book a table:\n• Name:\n• Date & Time (5PM–11PM):\n• Number of Pax:\n• Zone: Riverfront (Non-Smoking) / General\n• Occasion: Dinner / Birthday Celebration\n• Pre-Order Fish or Dishes (optional):'
+          }
+        },
+        {
+          bm: {
+            title: '3. Jadual Hook TikTok & Reels 7 Hari (Minggu 1)',
+            text: 'Isnin (ASMR): "Bunyi ikan bakar atas daun pisang pukul 5:30 petang di Teluk Menara..." (rakam dekat bara & curahan sambal)\nSelasa (Nilai): "Kat KT mana lagi bayar lauk je, nasi ulam air balang boleh refill?" (tunjuk kaunter refill & Daging Salai RM 25)\nKhamis (Keluarga): "Mak ayah nak ikan bakar, anak nak pizza. Dua-dua ada tepi sungai!" (rakam Set Dulang + Pizza 12")\nJumaat (Suasana): "Lampu rotan + busking + angin Sungai Terengganu dari 5 PM sampai 12 AM."\nSabtu (Acara): "Nak sambut birthday tepi sungai? Kami dah buka tempahan meja + manis-manisan!"'
+          },
+          en: {
+            title: '3. 7-Day TikTok & Reels Hook Schedule (Week 1)',
+            text: 'Mon (ASMR): "That 5:30 PM banana-leaf grill sizzle by the Teluk Menara river..." (close-up charcoal & sambal pour)\nTue (Value): "Where in KT do you pay only for lauk while rice, ulam and drinks are free-flow?" (show refill bar & RM 25 Daging Salai)\nThu (Family): "Parents crave ikan bakar, kids want pizza. Both happen right by the river!" (Set Dulang + 12" Pizza)\nFri (Ambience): "Rattan lanterns, live busking and river breeze from 5 PM till midnight."\nSat (Events): "Planning a riverfront birthday? Reservations and desserts are now open!"'
+          }
+        },
+        {
+          bm: {
+            title: '4. Templat Balasan Ulasan Google 1★ (Profesional)',
+            text: 'Terima kasih atas teguran jujur tuan/puan. Kami memandang serius kelewatan pesanan dan pengalaman layanan semasa waktu puncak tersebut. Perkara ini telah dibawa terus ke taklimat penyeliaan pasukan kami untuk penambahbaikan segera pada pengurusan tiket bakar dan minuman. Kami amat menghargai jika tuan/puan sudi menghubungi kami di WhatsApp [Nombor] supaya kami dapat memohon maaf secara peribadi dan memastikan layanan yang jauh lebih baik pada kunjungan akan datang.'
+          },
+          en: {
+            title: '4. Professional 1★ Google Review Recovery Reply',
+            text: 'Thank you for your honest feedback. We take peak-hour delays and service lapses seriously, and your review has been shared directly in our floor supervision briefing to tighten grill ticketing and drink dispatch times. We would appreciate the chance to make this right, please reach us on WhatsApp at [Number] so we can personally welcome you back with a much smoother experience.'
+          }
+        },
+        {
+          bm: {
+            title: '5. Teks Kad Meja QR Google Review',
+            text: 'Suka ikan bakar & angin senja Langit Petang?\nImbas QR ini dan kongsi gambar hidangan anda di Google dalam 20 saat.\nAda cadangan atau kekurangan malam ini? Maklumkan terus kepada Penyelia bertugas sebelum anda pulang supaya kami dapat baiki serta-merta!'
+          },
+          en: {
+            title: '5. Table-Tent Google Review QR Card Copy',
+            text: 'Loved the ikan bakar and sunset breeze at Langit Petang?\nScan here to drop a quick Google photo review in 20 seconds.\nAnything off tonight? Tell our Floor Supervisor right away before you leave so we can fix it on the spot!'
+          }
+        }
+      ];
+
+      const siteWalkItems = {
+        bm: [
+          'Papan tanda arah dari jalan utama Manir / Teluk Menara mudah nampak pada waktu senja?',
+          'Pencahayaan parkir percuma & keselamatan laluan keluarga ke pavilion?',
+          'Berapa lama tempoh sebenar dari pelanggan duduk hingga minuman pertama tiba?',
+          'Keadaan barisan & susunan tiket kertas pesanan di stesen Ikan Bakar pada jam 6:45–7:15 PM?',
+          'Adakah berat & anggaran harga RM diberitahu dengan jelas sebelum ikan diletakkan atas bara?',
+          'Di mana pelanggan merokok berbanding meja keluarga & kanak-kanak?',
+          'Adakah setiap meja mempunyai nombor meja fizikal yang jelas & kad QR menu/ulasan?',
+          'Bagaimana penandaan meja tempahan berbayar supaya tidak tersalah duduk oleh walk-in?',
+          'Bagaimana persembahan kaunter pencuci mulut ("manis-manisan") & papan menu Pizza?',
+          'Kedudukan pemain busking: adakah bunyi selesa untuk berbual di meja berdekatan?'
+        ],
+        en: [
+          'Is roadside signage from main Manir / Teluk Menara road clearly visible at dusk?',
+          'How well-lit is the free parking lot and family walkway into the pavilion?',
+          'Actual elapsed minutes from table seating to first drinks & free-flow rice arrival?',
+          'Grill queue congestion & paper order ticket sorting at the Ikan Bakar station around 6:45–7:15 PM?',
+          'Are fish weight and RM estimates clearly confirmed with guests before hitting the grill?',
+          'Where are smokers seated relative to families with children?',
+          'Do all tables have clear table numbers and QR cards for menu or Google Reviews?',
+          'How are paid reservation tables marked so walk-in guests do not sit in them?',
+          'How visible are the new desserts ("manis-manisan") and the 9"/12" Pizza menu board?',
+          'Is busking volume balanced so nearby riverfront tables can still converse comfortably?'
+        ]
+      };
+
+      const qaItems = [
+        {
+          bm: {
+            q: '1. Kenapa anda mohon jawatan gabungan Marketing cum Supervisor, bukan marketing sahaja?',
+            a: 'Dalam F&B, pemasaran tanpa kawalan lantai hanya mempercepatkan ulasan 1 bintang. Audit Google Maps menunjukkan separuh pelanggan suka suasana dan makanan di sini, tetapi kelewatan puncak 7 malam menarik rating turun ke 3.7. Sebagai penyelia lantai, saya jaga pengalaman pelanggan waktu puncak; sebagai pemasar, saya rakam momen terbaik sebelum waktu puncak untuk menarik lebih ramai pelanggan hari bekerja.'
+          },
+          en: {
+            q: '1. Why apply for Marketing cum Supervisor instead of pure marketing?',
+            a: 'In F&B, viral marketing without floor control only accelerates one-star reviews. Half of Langit Petang Google reviewers give 5 stars for the food and riverfront vibe, yet 7 PM waits pull the rating to 3.7. Wearing both hats lets me fix the peak service bottleneck live and capture golden-hour content before the rush.'
+          }
+        },
+        {
+          bm: {
+            q: '2. Bagaimana anda mahu naikkan rating Google 3.7 bintang tanpa ulasan palsu?',
+            a: 'Pertama, kunci punca aduan utama: hantar air dan nasi/ulam dalam 10 minit, asingkan zon bebas rokok untuk keluarga, dan sahkan berat ikan sebelum bakar. Kedua, letak kad QR ulasan di meja dan latih staf menjemput pelanggan yang berpuas hati memberi ulasan jujur. Secara matematik, dengan 10 ulasan baharu seminggu pada purata 4.85★, kita hanya perlukan 32 ulasan (~3.2 minggu) untuk melepasi penapis 4.0★.'
+          },
+          en: {
+            q: '2. How will you lift our 3.7 Google rating cleanly without fake reviews?',
+            a: 'First, stop the root causes of 1-star reviews: 10-minute drink/free-flow dispatch, a family non-smoking zone, and pre-grill weight sign-off. Second, deploy table QR review cards and coach staff to prompt delighted tables before they leave. Math-wise, 10 genuine reviews a week at 4.85★ needs only 32 reviews (~3.2 weeks) to unlock the 4.0★ filter.'
+          }
+        },
+        {
+          bm: {
+            q: '3. Instagram kami baru 523 pengikut dan lama tidak dikemas kini. Apa langkah minggu pertama?',
+            a: 'Satu video kolaborasi bersama @ifalyana_ sudah buktikan potensi kedai ini dengan 948 likes (53× ganda video solo). Minggu pertama saya tidak perlukan bajet iklan besar: kemas kini bio dengan pautan klik-WhatsApp, tambah 5 Story Highlights harga dan lokasi, mula 4 klip pendek mingguan (ASMR bara, senja 5:30 PM, Daging Salai RM 25, dan pengumuman hari jadi), serta jemput 2 pencipta mikro Terengganu pada Isnin–Rabu.'
+          },
+          en: {
+            q: '3. Our Instagram only has 523 followers and has been quiet. What is your Week-1 plan?',
+            a: 'The @ifalyana_ collab already proved 948 likes is achievable here (53x solo posts). Week 1 needs zero ad spend: fix the bio with a direct WhatsApp booking link, add 5 Story Highlights with prices and Waze, launch 4 weekly short videos (grill ASMR, 5:30 PM sunset, RM 25 Daging Salai, birthday hosting), and seed 2 local Terengganu creators on Mon–Wed.'
+          }
+        },
+        {
+          bm: {
+            q: '4. Macam mana nak tarik pelanggan pada hari Ahad hingga Khamis, bukan hujung minggu sahaja?',
+            a: 'Gunakan 3 tarikan luar puncak: promosi Jam Emas 5:00–6:45 PM (pencuci mulut kecil percuma untuk bil awal), kempen pelajar UMT/UniSZA dan staf pejabat sekitar Manir/KT, serta pakej sambutan hari jadi pra-tempah dengan harga tetap.'
+          },
+          en: {
+            q: '4. How do we fill Sunday–Thursday nights instead of relying only on weekends?',
+            a: 'Pull demand with three weekday levers: a 5:00–6:45 PM Golden-Hour Early-Bird treat, UMT/UniSZA and KT office group promos, and fixed-price pre-booked Birthday packages.'
+          }
+        },
+        {
+          bm: {
+            q: '5. Bila waktu puncak 7 malam, macam mana anda nak sempat rakam konten dan jaga lantai?',
+            a: 'Saya pisahkan jadual dengan jelas: penggambaran berlaku jam 5:15–6:30 PM ketika cahaya senja paling cantik dan dapur masih tenang. Dari jam 6:45 hingga 9:30 PM, telefon disimpan untuk fokus 100% menyelia staf, tiket bakar, dan meja pelanggan. Suntingan ringkas dan balasan mesej dibuat selepas jam 9:30 PM.'
+          },
+          en: {
+            q: '5. During the 7 PM rush, how can one person shoot content and supervise the floor?',
+            a: 'Strict time-blocking: all filming happens between 5:15 and 6:30 PM when the sunset lighting peaks and the kitchen is calm. From 6:45 to 9:30 PM, it is 100% floor supervision: grill tickets, drink speed, and guest recovery. Quick editing and review replies happen after 9:30 PM.'
+          }
+        },
+        {
+          bm: {
+            q: '6. Pengumuman hari jadi dan manis-manisan baru dibuat pada 4 Disember. Macam mana nak monetize?',
+            a: 'Pindahkan daripada sekadar makluman Threads kepada 3 pakej harga tetap (6 pax, 12 pax, 20+ pax) dengan syarat pra-tempah lauk 24 jam awal. Itu memberi dapur masa persediaan awal dan menjana hasil bermargin tinggi sebelum jam puncak bermula.'
+          },
+          en: {
+            q: '6. We just announced birthday hosting and desserts on Dec 4. How do we monetize it fast?',
+            a: 'Package it into 3 clear tiers (6 pax, 12 pax, 20+ pax) with mandatory 24-hour pre-ordered mains. That protects peak kitchen speed while turning celebrations into predictable high-margin bookings promoted via Reels.'
+          }
+        },
+        {
+          bm: {
+            q: '7. Bagaimana nak tangani persepsi sesetengah pelanggan yang kata harga agak mahal?',
+            a: 'Persepsi mahal datang daripada kejutan bil dan menunggu lama, bukan harga ikan segar itu sendiri. Dengan pengesahan berat ikan dan anggaran RM sebelum bakar, Set Dulang Senja harga tetap, dan menonjolkan nilai "nasi, ulam dan air balang free-flow", pelanggan rasa berbaloi dan telus.'
+          },
+          en: {
+            q: '7. How do we solve the occasional "pricey" perception in reviews?',
+            a: 'Price shock comes from surprise weigh-ins paired with slow waits. Confirming fish weight and RM upfront, launching fixed-price Set Dulang Senja combos, and spotlighting free-flow rice, ulam, and drinks turns value perception into a strength.'
+          }
+        },
+        {
+          bm: {
+            q: '8. Apa KPI yang tuan boleh ukur untuk menilai prestasi saya dalam 90 hari pertama?',
+            a: 'Empat angka jelas: (1) rating Google Maps naik daripada 3.7 ke 4.2★+, (2) sifar aduan tempahan meja & masa tunggu puncak dikurangkan, (3) sekurang-kurangnya 16 video pendek dan 4 kolaborasi pencipta sebulan, dan (4) peningkatan ketara tempahan meja WhatsApp serta pakej hari jadi Ahad–Khamis.'
+          },
+          en: {
+            q: '8. What measurable KPIs should I judge you on in the first 90 days?',
+            a: 'Four transparent numbers: (1) Google Maps score rising from 3.7★ to 4.2★+, (2) zero paid-booking mix-ups and faster 7 PM drink/grill dispatch, (3) 16+ short-form videos and 4 creator collabs monthly, and (4) measurable growth in Sun–Thu WhatsApp reservations and birthday bookings.'
+          }
+        }
+      ];
+
+      const askOwnerItems = {
+        bm: [
+          'Apakah 2 hidangan berlauk atau ikan bakar yang paling tinggi margin keuntungan tetapi kurang dipesan sekarang?',
+          'Bagaimana pembahagian tugas antara saya dan Pengurus Restoran sedia ada supaya arahan kepada staf lantai sentiasa selaras?',
+          'Pada malam Jumaat dan Sabtu yang penuh, bahagian mana yang paling kerap tersangkut: kaunter timbang ikan, dapur bakar, atau bahagian air?',
+          'Apakah SOP atau bajet yang tuan selesa benarkan untuk menjemput 2 pencipta makanan tempatan sebulan (tajaan set makan sahaja)?',
+          'Untuk pakej sambutan hari jadi baharu, berapakah kapasiti maksimum meja tepi sungai yang boleh dikhaskan dalam satu malam?',
+          'Jika saya bermula minggu ini, apakah satu masalah paling mendesak malam ini yang tuan mahu saya selesaikan dahulu?'
+        ],
+        en: [
+          'Which 2 high-margin dishes or grilled fish cuts are currently under-ordered compared to their profit?',
+          'How will duties split between me and the Restaurant Manager so floor staff always receive one clear chain of command?',
+          'On packed Friday and Saturday nights, where does the queue bottleneck first: fish weighing, charcoal grill, or drinks?',
+          'What comped-meal allowance are you comfortable approving to host 2 local Terengganu creators per month on quiet weekdays?',
+          'For the new birthday celebration upgrade, how many riverfront tables max can we allocate per evening?',
+          'If I start this week, what is the single most urgent bottleneck tonight you want fixed first?'
+        ]
+      };
+
+      /* Helper: Storage safe wrapper */
+      function getSaved(key, fallback) {
+        try {
+          const v = localStorage.getItem(key);
+          return v ? JSON.parse(v) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function setSaved(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
+
+      const roadmapDone = getSaved('lp_roadmap_done', {});
+      const siteWalkDone = getSaved('lp_sitewalk_done', {});
+
+      function t(key) {
+        return i18n[state.lang][key] || key;
+      }
+
+      function applyStaticI18n() {
+        document.documentElement.lang = state.lang === 'bm' ? 'ms' : 'en';
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (i18n[state.lang][key] !== undefined) {
+            el.textContent = i18n[state.lang][key];
+          }
+        });
+        const nav5Label = document.getElementById('nav-tab-5-label');
+        nav5Label.textContent = state.mode === 'prep' ? t('navPrep') : t('navPack');
+      }
+
+      function renderCompetitor() {
+        const c = competitors[state.comp][state.lang];
+        const box = document.getElementById('comp-detail');
+        box.innerHTML = '';
+        const h = document.createElement('h3');
+        h.textContent = c.title;
+        h.style.marginTop = '0';
+        const p1 = document.createElement('p');
+        p1.textContent = c.strength;
+        p1.style.marginBottom = '8px';
+        p1.style.color = 'var(--ink-primary)';
+        const p2 = document.createElement('p');
+        p2.textContent = c.gap;
+        p2.style.marginBottom = '8px';
+        const p3 = document.createElement('p');
+        p3.textContent = c.counter;
+        p3.style.color = 'var(--accent-river)';
+        p3.style.fontWeight = '600';
+        box.append(h, p1, p2, p3);
+      }
+
+      function renderPillars() {
+        const container = document.getElementById('pillars-container');
+        const openSet = new Set();
+        container.querySelectorAll('.accordion-trigger[aria-expanded="true"]').forEach((b) => {
+          openSet.add(b.getAttribute('data-idx'));
+        });
+        if (openSet.size === 0 && !container.dataset.init) {
+          openSet.add('0');
+          container.dataset.init = '1';
+        }
+        container.innerHTML = '';
+        pillars.forEach((item, idx) => {
+          const data = item[state.lang];
+          const isOpen = openSet.has(String(idx));
+          const wrap = document.createElement('div');
+          wrap.className = 'accordion-item';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'accordion-trigger';
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          btn.setAttribute('data-idx', String(idx));
+
+          const tw = document.createElement('div');
+          tw.className = 'accordion-title-wrap';
+          const sp1 = document.createElement('span');
+          sp1.className = 'accordion-title';
+          sp1.textContent = data.title;
+          const sp2 = document.createElement('span');
+          sp2.className = 'accordion-meta';
+          sp2.textContent = data.meta;
+          tw.append(sp1, sp2);
+
+          btn.appendChild(tw);
+          btn.insertAdjacentHTML('beforeend', '<svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');
+
+          const panel = document.createElement('div');
+          panel.className = 'accordion-panel' + (isOpen ? ' open' : '');
+
+          if (data.table) {
+            const twrap = document.createElement('div');
+            twrap.className = 'table-wrap';
+            const tbl = document.createElement('table');
+            tbl.className = 'data-table';
+            const thead = document.createElement('thead');
+            const hr = document.createElement('tr');
+            const th1 = document.createElement('th');
+            th1.textContent = state.lang === 'bm' ? 'Masa' : 'Window';
+            const th2 = document.createElement('th');
+            th2.textContent = state.lang === 'bm' ? 'Tindakan Utama' : 'Primary Action';
+            hr.append(th1, th2);
+            thead.appendChild(hr);
+            const tbody = document.createElement('tbody');
+            shiftRows[state.lang].forEach((r) => {
+              const tr = document.createElement('tr');
+              const td1 = document.createElement('td');
+              td1.className = 'tabular';
+              td1.style.fontWeight = '600';
+              td1.style.whiteSpace = 'nowrap';
+              td1.textContent = r[0];
+              const td2 = document.createElement('td');
+              td2.textContent = r[1];
+              tr.append(td1, td2);
+              tbody.appendChild(tr);
+            });
+            tbl.append(thead, tbody);
+            twrap.appendChild(tbl);
+            panel.appendChild(twrap);
+          } else {
+            const ul = document.createElement('ul');
+            data.bullets.forEach((b) => {
+              const li = document.createElement('li');
+              li.textContent = b;
+              ul.appendChild(li);
+            });
+            panel.appendChild(ul);
+          }
+
+          btn.addEventListener('click', () => {
+            const exp = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', exp ? 'false' : 'true');
+            panel.classList.toggle('open', !exp);
+          });
+
+          wrap.append(btn, panel);
+          container.appendChild(wrap);
+        });
+      }
+
+      function renderRoadmap() {
+        const list = document.getElementById('roadmap-list');
+        list.innerHTML = '';
+        const items = roadmapData[state.phase][state.lang];
+        items.forEach((txt, idx) => {
+          const key = state.phase + '_' + idx;
+          const checked = Boolean(roadmapDone[key]);
+          const label = document.createElement('label');
+          label.className = 'check-row' + (checked ? ' done' : '');
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = checked;
+          cb.addEventListener('change', () => {
+            roadmapDone[key] = cb.checked;
+            setSaved('lp_roadmap_done', roadmapDone);
+            label.classList.toggle('done', cb.checked);
+          });
+          const span = document.createElement('span');
+          span.textContent = txt;
+          label.append(cb, span);
+          list.appendChild(label);
+        });
+      }
+
+      function updateRatingCalc() {
+        const revWeek = Number(document.getElementById('sl-rev-week').value);
+        const revAvg = Number(document.getElementById('sl-rev-avg').value);
+        document.getElementById('val-rev-week').textContent = String(revWeek);
+        document.getElementById('val-rev-avg').textContent = revAvg.toFixed(2) + '★';
+
+        const basePts = 325;
+        const baseCount = 88;
+        const calcNeeded = (target) => {
+          if (revAvg <= target) return null;
+          return Math.max(0, Math.ceil((target * baseCount - basePts) / (revAvg - target)));
+        };
+
+        const n40 = calcNeeded(4.0);
+        const n44 = calcNeeded(4.4);
+        const w40 = n40 !== null ? (n40 / revWeek).toFixed(1) : '-';
+        const w44 = n44 !== null ? (n44 / revWeek).toFixed(1) : '-';
+
+        document.getElementById('out-40-summary').textContent =
+          n40 !== null ? `${n40} ${t('reviewsUnit')} (${w40} ${t('weeksUnit')})` : 'N/A';
+        document.getElementById('out-44-summary').textContent =
+          n44 !== null ? `${n44} ${t('reviewsUnit')} (${w44} ${t('weeksUnit')})` : 'N/A';
+
+        // Render SVG Trajectory Chart (Weeks 0 to 16)
+        const svg = document.getElementById('rating-chart');
+        const padL = 36, padR = 14, padT = 16, padB = 26;
+        const w = 360 - padL - padR;
+        const h = 150 - padT - padB;
+        const minY = 3.5, maxY = 4.8;
+        const xFor = (wk) => padL + (wk / 16) * w;
+        const yFor = (r) => padT + ((maxY - Math.min(maxY, Math.max(minY, r))) / (maxY - minY)) * h;
+
+        let pts = [];
+        for (let wk = 0; wk <= 16; wk++) {
+          const added = wk * revWeek;
+          const rating = (basePts + added * revAvg) / (baseCount + added);
+          pts.push(`${xFor(wk).toFixed(1)},${yFor(rating).toFixed(1)}`);
+        }
+
+        const y40 = yFor(4.0).toFixed(1);
+        const y44 = yFor(4.4).toFixed(1);
+        const wk16Rating = ((basePts + 16 * revWeek * revAvg) / (baseCount + 16 * revWeek)).toFixed(2);
+        const endPt = pts[pts.length - 1].split(',');
+
+        svg.innerHTML = `
+          <line x1="${padL}" y1="${y40}" x2="${360 - padR}" y2="${y40}" stroke="var(--accent-gold)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="4" y="${Number(y40) + 4}" class="svg-on-dusk tabular">4.0★</text>
+          <line x1="${padL}" y1="${y44}" x2="${360 - padR}" y2="${y44}" stroke="var(--accent-river)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="4" y="${Number(y44) + 4}" class="svg-on-dusk tabular">4.4★</text>
+          <polyline fill="none" stroke="var(--accent-ember)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(' ')}"/>
+          <circle cx="${padL}" cy="${yFor(3.693).toFixed(1)}" r="4" fill="var(--ink-on-dusk)"/>
+          <circle cx="${endPt[0]}" cy="${endPt[1]}" r="4.5" fill="var(--accent-ember)"/>
+          <text x="${padL}" y="142" class="svg-on-dusk tabular">W0 (3.69★)</text>
+          <text x="${360 - padR - 64}" y="142" class="svg-on-dusk tabular">W16 (${wk16Rating}★)</text>
+        `;
+      }
+
+      function updateRevSim() {
+        const tables = Number(document.getElementById('sl-extra-tables').value);
+        const spend = Number(document.getElementById('sl-table-spend').value);
+        const bday = Number(document.getElementById('sl-bday-count').value);
+        const liftPct = Number(document.getElementById('sl-aov-lift').value);
+
+        document.getElementById('val-extra-tables').textContent = `${tables} ${t('tablesUnit')}`;
+        document.getElementById('val-table-spend').textContent = `RM ${spend}`;
+        document.getElementById('val-bday-count').textContent = `${bday} ${t('eventsUnit')}`;
+        document.getElementById('val-aov-lift').textContent = `${liftPct}%`;
+
+        const wkDayRev = tables * spend * 22;
+        const bdayRev = bday * 350;
+        const upsellRev = Math.round(wkDayRev * (liftPct / 100));
+        const total = wkDayRev + bdayRev + upsellRev;
+
+        const fmt = (n) => 'RM ' + n.toLocaleString('en-MY');
+        document.getElementById('out-rev-total').textContent = `${fmt(total)} / ${t('monthUnit')}`;
+        const ul = document.getElementById('out-rev-breakdown');
+        ul.innerHTML = '';
+        [
+          [t('wkDayLine'), fmt(wkDayRev)],
+          [t('bdayLine'), fmt(bdayRev)],
+          [t('upsellLine'), fmt(upsellRev)]
+        ].forEach((row) => {
+          const li = document.createElement('li');
+          li.style.display = 'flex';
+          li.style.justifyContent = 'space-between';
+          li.style.gap = '12px';
+          const s1 = document.createElement('span');
+          s1.textContent = row[0];
+          const s2 = document.createElement('strong');
+          s2.className = 'tabular';
+          s2.textContent = row[1];
+          li.append(s1, s2);
+          ul.appendChild(li);
+        });
+      }
+
+      function renderTemplates() {
+        const box = document.getElementById('templates-container');
+        box.innerHTML = '';
+        templatesData.forEach((tpl) => {
+          const d = tpl[state.lang];
+          const art = document.createElement('article');
+          art.className = 'card';
+          const h3 = document.createElement('h3');
+          h3.textContent = d.title;
+          const pre = document.createElement('div');
+          pre.className = 'template-box';
+          pre.textContent = d.text;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-secondary btn-copy';
+          btn.textContent = t('copyBtn');
+          btn.addEventListener('click', () => {
+            const fallbackCopy = () => {
+              const ta = document.createElement('textarea');
+              ta.value = d.text;
+              ta.setAttribute('readonly', '');
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); } catch (e) {}
+              ta.remove();
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(d.text).catch(fallbackCopy);
+            } else {
+              fallbackCopy();
+            }
+            btn.textContent = t('copiedBtn');
+            setTimeout(() => { btn.textContent = t('copyBtn'); }, 1800);
+          });
+          art.append(h3, pre, btn);
+          box.appendChild(art);
+        });
+      }
+
+      function renderPrep() {
+        const sw = document.getElementById('site-walk-list');
+        sw.innerHTML = '';
+        siteWalkItems[state.lang].forEach((txt, idx) => {
+          const key = 'sw_' + idx;
+          const checked = Boolean(siteWalkDone[key]);
+          const label = document.createElement('label');
+          label.className = 'check-row' + (checked ? ' done' : '');
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = checked;
+          cb.addEventListener('change', () => {
+            siteWalkDone[key] = cb.checked;
+            setSaved('lp_sitewalk_done', siteWalkDone);
+            label.classList.toggle('done', cb.checked);
+          });
+          const span = document.createElement('span');
+          span.textContent = txt;
+          label.append(cb, span);
+          sw.appendChild(label);
+        });
+
+        const qa = document.getElementById('qa-container');
+        qa.innerHTML = '';
+        qaItems.forEach((item, idx) => {
+          const d = item[state.lang];
+          const wrap = document.createElement('div');
+          wrap.className = 'accordion-item';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'accordion-trigger';
+          btn.setAttribute('aria-expanded', idx === 0 ? 'true' : 'false');
+          const sp = document.createElement('span');
+          sp.className = 'accordion-title';
+          sp.textContent = d.q;
+          btn.appendChild(sp);
+          btn.insertAdjacentHTML('beforeend', '<svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');
+
+          const panel = document.createElement('div');
+          panel.className = 'accordion-panel' + (idx === 0 ? ' open' : '');
+          const p = document.createElement('p');
+          p.style.marginTop = '12px';
+          p.textContent = d.a;
+          panel.appendChild(p);
+
+          btn.addEventListener('click', () => {
+            const exp = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', exp ? 'false' : 'true');
+            panel.classList.toggle('open', !exp);
+          });
+
+          wrap.append(btn, panel);
+          qa.appendChild(wrap);
+        });
+
+        const ask = document.getElementById('ask-list');
+        ask.innerHTML = '';
+        askOwnerItems[state.lang].forEach((txt) => {
+          const li = document.createElement('li');
+          li.textContent = txt;
+          ask.appendChild(li);
+        });
+      }
+
+      function switchView(viewName) {
+        state.view = viewName;
+        document.querySelectorAll('.view-section').forEach((sec) => sec.classList.remove('active'));
+        const targetId = viewName === 'pack' && state.mode === 'prep' ? 'view-prep' : 'view-' + viewName;
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) targetEl.classList.add('active');
+
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          const v = btn.getAttribute('data-view');
+          btn.setAttribute('aria-current', v === viewName ? 'page' : 'false');
+        });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function setMode(mode) {
+        state.mode = mode;
+        document.body.classList.toggle('mode-prep', mode === 'prep');
+        document.body.classList.toggle('mode-pitch', mode === 'pitch');
+        document.getElementById('btn-mode-pitch').setAttribute('aria-pressed', mode === 'pitch' ? 'true' : 'false');
+        document.getElementById('btn-mode-prep').setAttribute('aria-pressed', mode === 'prep' ? 'true' : 'false');
+
+        const prepSection = document.getElementById('view-prep');
+        prepSection.classList.toggle('hidden', mode !== 'prep');
+
+        applyStaticI18n();
+        if (mode === 'prep') {
+          switchView('pack');
+        } else if (state.view === 'pack' || state.view === 'prep') {
+          switchView('pack');
+        }
+      }
+
+      function setLang(lang) {
+        state.lang = lang;
+        document.getElementById('btn-lang-bm').setAttribute('aria-pressed', lang === 'bm' ? 'true' : 'false');
+        document.getElementById('btn-lang-en').setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+        applyStaticI18n();
+        renderCompetitor();
+        renderPillars();
+        renderRoadmap();
+        updateRatingCalc();
+        updateRevSim();
+        renderTemplates();
+        renderPrep();
+      }
+
+      // Bind static events
+      document.getElementById('btn-lang-bm').addEventListener('click', () => setLang('bm'));
+      document.getElementById('btn-lang-en').addEventListener('click', () => setLang('en'));
+      document.getElementById('btn-mode-pitch').addEventListener('click', () => setMode('pitch'));
+      document.getElementById('btn-mode-prep').addEventListener('click', () => setMode('prep'));
+      document.getElementById('cta-to-audit').addEventListener('click', () => switchView('audit'));
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
+      });
+
+      document.querySelectorAll('[data-comp]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.comp = btn.getAttribute('data-comp');
+          document.querySelectorAll('[data-comp]').forEach((b) => {
+            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+          });
+          renderCompetitor();
+        });
+      });
+
+      document.querySelectorAll('[data-phase]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.phase = btn.getAttribute('data-phase');
+          document.querySelectorAll('[data-phase]').forEach((b) => {
+            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+          });
+          renderRoadmap();
+        });
+      });
+
+      ['sl-rev-week', 'sl-rev-avg'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updateRatingCalc);
+      });
+      ['sl-extra-tables', 'sl-table-spend', 'sl-bday-count', 'sl-aov-lift'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updateRevSim);
+      });
+
+      // Expose simple Accordion toggle for static repo accordion
+      document.querySelectorAll('#view-strategy > .stack-md > .accordion-item .accordion-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const panel = btn.nextElementSibling;
+          const exp = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', exp ? 'false' : 'true');
+          panel.classList.toggle('open', !exp);
+        });
+      });
+
+      // Initialize
+      setLang('bm');
+      setMode('pitch');
+      switchView('overview');
+    })();
+  </script>
+</body>
+</html>
